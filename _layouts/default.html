@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+(function(){var t;try{t=localStorage.getItem("theme")}catch(e){}
+document.documentElement.dataset.theme=t||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark")})();
+</script>
+{% seo %}
+{% feed_meta %}
+<link rel="icon" href="{{ '/assets/img/logo.png' | relative_url }}">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&family=Cascadia+Code:wght@400;600&display=swap">
+<link rel="stylesheet" href="{{ '/assets/site.css' | relative_url }}">
+</head>
+<body data-base="{{ site.baseurl }}">
+<a class="skip" href="#main">Skip to content</a>
+<header class="side" id="side">
+  <a class="who" href="{{ '/' | relative_url }}">
+    <span class="avatar"><img src="{{ '/assets/img/logo.png' | relative_url }}" alt=""></span>
+    <span class="who-name">{{ site.title }}</span>
+  </a>
+  <p class="tagline">{{ site.tagline }}</p>
+  <nav aria-label="Main">
+    {%- assign home = false -%}
+    {%- if page.url == '/' or paginator.page > 1 -%}{%- assign home = true -%}{%- endif %}
+    <a href="{{ '/' | relative_url }}"{% if home %} aria-current="page"{% endif %}>Home</a>
+    {%- for l in site.data.menu %}
+    <a href="{{ l.url | relative_url }}"{% if page.url == l.url %} aria-current="page"{% endif %}>{{ l.name }}</a>
+    {%- endfor %}
+  </nav>
+  <div class="side-end">
+    {%- for l in site.data.contact %}
+    <a href="{{ l.url }}">{{ l.name }}</a>
+    {%- endfor %}
+    <a href="{{ '/feed.xml' | relative_url }}">RSS</a>
+  </div>
+</header>
+<div class="shade" id="shade" hidden></div>
+<div class="page">
+  <div class="bar">
+    <button type="button" id="menu" class="plain" aria-expanded="false" aria-controls="side">Menu</button>
+    <div class="search" role="search">
+      <label class="hide" for="q">Search posts, scripts and projects</label>
+      <input id="q" type="search" placeholder="Search" autocomplete="off" spellcheck="false">
+      <div id="found" hidden></div>
+    </div>
+    <button type="button" id="theme" class="plain">Theme</button>
+  </div>
+  <div class="cols">
+    <main id="main">
+{{ content }}
+    </main>
+    <aside class="rail" aria-label="More to read">
+      <div id="toc" hidden><h2>On this page</h2></div>
+      <div>
+        <h2>Latest posts</h2>
+        <ul>
+          {%- for p in site.posts limit: 4 %}
+          <li><a href="{{ p.url | relative_url }}">{{ p.title }}</a></li>
+          {%- endfor %}
+        </ul>
+      </div>
+      <div>
+        <h2>Tags</h2>
+        <div class="tags">{% include taglist.html %}</div>
+      </div>
+    </aside>
+  </div>
+</div>
+<script src="{{ '/assets/site.js' | relative_url }}"></script>
+</body>
+</html>

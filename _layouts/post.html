@@ -1,0 +1,24 @@
+---
+layout: default
+---
+<article class="post">
+  <header>
+    <h1>{{ page.title }}</h1>
+    {%- assign words = content | strip_html | number_of_words -%}
+    {%- assign mins = words | divided_by: 200 | plus: 1 %}
+    <p class="meta"><span>{% include date.html d=page.date %}</span><span><a href="{{ '/categories/' | relative_url }}#{{ page.categories[0] | slugify }}">{{ page.categories[0] }}</a></span><span>{{ mins }} min read</span></p>
+  </header>
+  <div class="body">
+{{ content }}
+  </div>
+  <footer>
+    {%- if page.source %}
+    <p><a class="button" href="{{ page.source | escape }}">{{ page.source_label | default: "Get the script on GitHub" }}</a></p>
+    {%- endif %}
+    <div class="tags">{% for t in page.tags %}<a href="{{ '/tags/' | relative_url }}#{{ t | slugify }}">{{ t }}</a> {% endfor %}</div>
+    <nav class="nextprev" aria-label="More posts">
+      {%- if page.previous %}<a href="{{ page.previous.url | relative_url }}"><span>Older</span>{{ page.previous.title }}</a>{% endif %}
+      {%- if page.next %}<a class="next" href="{{ page.next.url | relative_url }}"><span>Newer</span>{{ page.next.title }}</a>{% endif %}
+    </nav>
+  </footer>
+</article>

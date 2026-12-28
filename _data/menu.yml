@@ -1,0 +1,6 @@
+- { name: Scripts, url: /scripts.html }
+- { name: Projects, url: /projects.html }
+- { name: Categories, url: /categories/ }
+- { name: Tags, url: /tags/ }
+- { name: Archive, url: /archive/ }
+- { name: About, url: /about.html }

@@ -1,0 +1,17 @@
+---
+layout: null
+sitemap: false
+---
+[
+{%- for p in site.posts -%}
+{"t":{{ p.title | jsonify }},"d":{{ p.description | jsonify }},"k":{{ p.tags | join: " " | append: " " | append: p.categories[0] | jsonify }},"u":{{ p.url | relative_url | jsonify }},"y":"Post"},
+{%- endfor -%}
+{%- for i in site.data.scripts -%}
+{%- capture u -%}{% include codeurl.html item=i %}{%- endcapture -%}
+{"t":{{ i.name | jsonify }},"d":{{ i.does | jsonify }},"k":{{ i.group | jsonify }},"u":{{ u | strip | jsonify }},"y":"Script"},
+{%- endfor -%}
+{%- for i in site.data.projects -%}
+{%- capture u -%}{% if i.site %}{{ i.site }}{% else %}{% include codeurl.html item=i %}{% endif %}{%- endcapture -%}
+{"t":{{ i.name | jsonify }},"d":{{ i.does | jsonify }},"k":{{ i.group | jsonify }},"u":{{ u | strip | jsonify }},"y":"Project"}{% unless forloop.last %},{% endunless %}
+{%- endfor -%}
+]

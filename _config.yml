@@ -1,0 +1,29 @@
+title: AP Shell
+tagline: If I do it twice, I script it the third time.
+description: PowerShell scripts, admin guides and homelab notes by Amol Patil.
+url: "https://apshell-com.github.io"
+baseurl: ""
+timezone: America/Chicago
+lang: en
+
+author:
+  name: Amol Patil
+github_owner: amolsp777
+
+permalink: /posts/:slug/
+paginate: 6
+paginate_path: "/page:num/"
+
+plugins:
+  - jekyll-paginate
+  - jekyll-feed
+  - jekyll-seo-tag
+  - jekyll-sitemap
+
+defaults:
+  - scope: { path: "", type: posts }
+    values: { layout: post }
+  - scope: { path: "", type: pages }
+    values: { layout: default }
+
+exclude: [README.md]

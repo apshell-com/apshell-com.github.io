@@ -1,0 +1,20 @@
+---
+title: Archive
+permalink: /archive/
+---
+<h1>Archive</h1>
+{%- assign years = site.posts | group_by_exp: "p", "p.date | date: '%Y'" %}
+{%- for y in years %}
+<section class="group">
+  <h2>{{ y.name }}</h2>
+  <ul class="rows">{% for p in y.items %}{% include postrow.html post=p %}{% endfor %}</ul>
+</section>
+{%- endfor %}
+<section class="group">
+  <h2>Earlier, on the old blog</h2>
+  <ul class="rows">
+    <li><a href="https://apshell.wordpress.com/2020/02/12/get-datastore-utilization-summary-report-v2-powercli/">Datastore utilization and summary report v2</a><span>Feb 12, 2020</span></li>
+    <li><a href="https://apshell.wordpress.com/2017/01/10/vmware-vm-inventory-report-with-multiple-details/">VMware VM inventory report</a><span>Jan 10, 2017</span></li>
+    <li><a href="https://apshell.wordpress.com/2016/12/26/installed-software-inventory-from-remote-machine-output-in-csv-excel-format/">Installed software inventory from a remote machine</a><span>Dec 26, 2016</span></li>
+  </ul>
+</section>

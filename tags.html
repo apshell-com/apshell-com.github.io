@@ -1,0 +1,13 @@
+---
+title: Tags
+permalink: /tags/
+---
+<h1>Tags</h1>
+<div class="tags">{% include taglist.html %}</div>
+{%- assign ts = site.tags | sort %}
+{%- for c in ts %}
+<section class="group" id="{{ c[0] | slugify }}">
+  <h2>{{ c[0] }}</h2>
+  <ul class="rows">{% for p in c[1] %}{% include postrow.html post=p %}{% endfor %}</ul>
+</section>
+{%- endfor %}

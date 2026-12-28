@@ -1,0 +1,1 @@
+{%- assign it = include.item -%}https://github.com/{{ site.github_owner }}/{{ it.repo | uri_escape }}{% if it.path %}/{% if it.path contains '.md' %}blob{% else %}tree{% endif %}/HEAD/{{ it.path | uri_escape | replace: '&', '%26' | replace: '#', '%23' }}{% endif %}
