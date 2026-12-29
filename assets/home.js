@@ -140,23 +140,29 @@ cmd.addEventListener("keydown", e => {
 });
 document.querySelectorAll(".try button").forEach(b => b.addEventListener("click", () => run(b.textContent)));
 
-/* On call: servers fail, you click them back up. Three outages end the shift. */
+/* On call: servers fail, you click them back up. Last the whole shift to complete it. Three outages fail it. */
+const SHIFT = 45, LOCK = 1200, tap = matchMedia("(pointer: coarse)").matches ? "Tap" : "Click";
 let game = null;
 const btn = $("#oncall");
 function best(v) {
   try { if (v !== undefined) localStorage.setItem("oncall", v); return +localStorage.getItem("oncall") || 0; } catch (e) { return 0; }
 }
-function show() { lcd.textContent = `Fixed ${game.fixed}, outages ${game.down} of 3`; }
+/* Only the count is read out. The clock is hidden from screen readers, or it would speak every second. */
+function show() { lcd.replaceChildren(`Fixed ${game.fixed}, down ${game.down} of 3`, el("span", { className: "clock", ariaHidden: "true", textContent: `${game.left}s` })); }
 function startGame() {
   if (game) return;
-  game = { fixed: 0, down: 0, timers: new Map() };
+  closeReport();
+  game = { fixed: 0, down: 0, left: SHIFT, timers: new Map() };
   rack.classList.add("playing");
   btn.textContent = "End shift";
   units.forEach(u => u.setAttribute("role", "button"));
-  say("You're on call. Click a server when it turns amber, before it goes down.");
-  rack.scrollIntoView({ block: "nearest", behavior: calm.matches ? "auto" : "smooth" });
+  say(`You're on call for ${SHIFT} seconds. ${tap} a server when it turns amber, before it goes down. Three outages end the shift.`);
+  /* On a touch screen, jump straight there, so the servers aren't moving when you tap. */
+  if (tap === "Tap") rack.querySelector("ul").scrollIntoView({ block: "start", behavior: "instant" });
+  else rack.scrollIntoView({ block: "nearest", behavior: calm.matches ? "auto" : "smooth" });
   show();
   game.next = setTimeout(fail, 900);
+  game.clock = setInterval(() => { game.left--; show(); if (game.left <= 0) endGame("done"); }, 1000);
 }
 function fail() {
   if (!game) return;
@@ -168,24 +174,62 @@ function fail() {
     game.timers.set(u, setTimeout(() => {
       u.classList.replace("warn", "down");
       game.down++; show();
-      if (game.down >= 3) return endGame();
+      if (game.down >= 3) return endGame("failed");
       game.timers.set(u, setTimeout(() => { u.classList.remove("down"); game.timers.delete(u); }, 1200));
     }, life));
   }
-  game.next = setTimeout(fail, Math.max(420, 1500 - game.fixed * 38));
+  game.next = setTimeout(fail, Math.max(560, 1500 - game.fixed * 38));
 }
-function endGame() {
+/* How the shift went: stars out of 5, a headline and a remark. */
+function verdict(how, n, down) {
+  if (how === "done") return [[5, "Flawless shift", "Not one outage. The whole team owes you a coffee."], [4, "Great shift", "One slipped past you, and nobody even opened a ticket."], [3, "Shift complete", "It got close, but you kept the lights on."]][down];
+  if (how === "left") return n ? [0, "You left early", "The servers are fine. Stay for the whole shift to get a rating."] : [0, "That was quick", "You clocked off before fixing anything. No judgement."];
+  if (n >= 25) return [2, "So close", "You handled a lot before it got away from you. One more try?"];
+  if (n >= 8) return [1, "Shift failed", "Good effort. Watch for amber and go for the shortest red bar first."];
+  return [1, "Shift failed", `Everyone's first on-call goes like this. ${tap} a server as soon as it turns amber.`];
+}
+/* The report covers the rack, so a late click can't open a topic. Its buttons wait a moment for the same reason. */
+let report = null;
+function closeReport() {
+  if (!report) return;
+  report.remove(); report = null;
+  [...rack.children].forEach(x => { x.inert = false; });
+  lcd.textContent = "All systems up";
+}
+function openReport(how, n, down, old) {
+  const [stars, title, remark] = verdict(how, n, down);
+  const again = el("button", { type: "button", textContent: "Play again", disabled: true }), back = el("button", { type: "button", className: "quiet", textContent: "Back to the rack", disabled: true });
+  const head = el("h2", { id: "report-title", textContent: title, tabIndex: -1 });
+  report = el("div", { id: "report" });
+  report.setAttribute("role", "group"); report.setAttribute("aria-labelledby", "report-title");
+  if (stars) {
+    const row = el("p", { className: "stars" }); row.setAttribute("role", "img"); row.setAttribute("aria-label", `${stars} out of 5 stars`);
+    for (let i = 1; i <= 5; i++) row.append(el("span", { className: i <= stars ? "on" : "", textContent: "★" }));
+    report.append(row);
+  }
+  report.append(head, el("p", { textContent: remark }), el("p", { className: "tallies", textContent: `Fixed ${n}, outages ${down}. ` + (n > old ? "That's your best yet." : `Your best is ${old}.`) }), el("div", { className: "report-go" }, again, back));
+  [...rack.children].forEach(x => { x.inert = true; });
+  rack.append(report);
+  head.focus({ preventScroll: true });
+  if (tap === "Tap") rack.scrollIntoView({ block: "center", behavior: "instant" });
+  setTimeout(() => { again.disabled = back.disabled = false; }, LOCK);
+  again.addEventListener("click", startGame);
+  back.addEventListener("click", () => { closeReport(); btn.focus({ preventScroll: true }); });
+}
+addEventListener("keydown", e => { if (e.key === "Escape") report?.querySelector(".quiet:not(:disabled)")?.click(); });
+function endGame(how = "left") {
   if (!game) return;
-  const n = game.fixed, old = best();
-  clearTimeout(game.next);
+  const n = game.fixed, down = game.down, old = best();
+  clearTimeout(game.next); clearInterval(game.clock);
   game.timers.forEach(clearTimeout);
   game = null;
   rack.classList.remove("playing");
   units.forEach(u => { u.classList.remove("warn", "down"); u.removeAttribute("role"); });
   btn.textContent = "Go on call";
   if (n > old) best(n);
-  lcd.textContent = `Shift over, ${n} fixed`;
-  say(`Shift over. You fixed ${n} ${n === 1 ? "server" : "servers"}. ` + (n > old ? "That's your best shift yet." : `Your best is ${old}.`));
+  const [stars, title] = verdict(how, n, down);
+  openReport(how, n, down, old);
+  say(`${title}${stars ? `, ${stars} out of 5 stars` : ""}. You fixed ${n} ${n === 1 ? "server" : "servers"}. ` + (n > old ? "That's your best shift yet." : `Your best is ${old}.`));
 }
 btn.addEventListener("click", () => game ? endGame() : startGame());
 units.forEach(u => {
