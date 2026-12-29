@@ -1,1 +1,1 @@
-<li><a href="{{ include.post.url | relative_url }}">{{ include.post.title }}</a>{% include date.html d=include.post.date %}</li>
+<li><a class="prow" href="{{ include.post.url | relative_url }}">{% include art.html post=include.post %}<span class="ptext"><strong>{{ include.post.title }}</strong><span class="sum">{{ include.post.description }}</span></span>{% include date.html d=include.post.date %}</a></li>

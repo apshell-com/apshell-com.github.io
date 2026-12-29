@@ -1,0 +1,14 @@
+{%- assign it = include.item -%}
+{%- capture code -%}{% include codeurl.html item=it %}{%- endcapture -%}
+{%- assign code = code | strip -%}
+{%- assign guide = nil -%}
+{%- if it.path or it.site -%}{%- for p in site.posts -%}{%- if p.source == code or p.source == it.site -%}{%- assign guide = p -%}{%- endif -%}{%- endfor -%}{%- endif -%}
+<li class="tile" data-text="{{ it.name | append: ' ' | append: it.does | append: ' ' | append: it.group | escape }}">
+  <h3{% if include.mono %} class="code"{% endif %}>{{ it.name }}</h3>
+  <p>{{ it.does }}</p>
+  <div class="go">
+    {%- if it.site %}<a class="mainlink" href="{{ it.site }}">Open site<span class="hide">: {{ it.name }}</span></a>{% endif %}
+    <a{% unless it.site %} class="mainlink"{% endunless %} href="{{ code }}">View code<span class="hide">: {{ it.name }}</span></a>
+    {%- if guide %}<a href="{{ guide.url | relative_url }}">Read the guide<span class="hide">: {{ it.name }}</span></a>{% endif %}
+  </div>
+</li>

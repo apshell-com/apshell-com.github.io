@@ -1,0 +1,10 @@
+# The color and drawing for each group on the Scripts and Projects pages.
+- { name: VMware, color: "#6fdc8c", art: extend }
+- { name: Active Directory, color: "#ffc933", art: sync }
+- { name: Windows Server, color: "#5b9dff", art: pulse }
+- { name: Azure, color: "#4cc9f0", art: backup }
+- { name: SQL and Dell, color: "#5fe0c5", art: disks }
+- { name: Helpers, color: "#b9a2ff", art: prompt }
+- { name: Automation, color: "#b9a2ff", art: prompt }
+- { name: Cloud and DevOps, color: "#4cc9f0", art: pipeline }
+- { name: Homelab and making, color: "#ff85b3", art: printer }

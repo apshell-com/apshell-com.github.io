@@ -67,11 +67,13 @@ script: /assets/home.js
 </section>
 <section class="toolband">
   <div class="wrap">
-    <h2>Small tools for busy admins</h2>
+    <h2>Small tools for admins and cloud teams</h2>
     <ul>
-      <li><a href="{{ '/tools.html' | relative_url }}#subnet"><strong>Subnet calculator</strong><span>Network, broadcast, mask and usable hosts for any IPv4 range.</span></a></li>
-      <li><a href="{{ '/tools.html' | relative_url }}#password"><strong>Password generator</strong><span>Random passwords made in your browser and never sent anywhere.</span></a></li>
-      <li><a href="{{ '/tools.html' | relative_url }}#copy"><strong>Copy time estimate</strong><span>How long that file copy will take over your network link.</span></a></li>
+      {%- assign picks = site.data.tools | where: "home", true %}
+      {%- for t in picks %}
+      <li><a href="{{ '/tools.html' | relative_url }}#{{ t.id }}" style="--c:{{ t.color }}"><strong>{{ t.name }}</strong><span>{{ t.does }}</span></a></li>
+      {%- endfor %}
     </ul>
+    <p class="all-tools"><a class="button" href="{{ '/tools.html' | relative_url }}">See all {{ site.data.tools | size }} tools</a></p>
   </div>
 </section>

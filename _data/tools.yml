@@ -1,0 +1,25 @@
+# The navigator on the Tools page, search, and the home page. Each id matches a section in tools.html.
+- { id: subnet, name: Subnet calculator, group: Network, color: "#4cc9f0", home: true, does: "Network, broadcast, mask and usable hosts for any IPv4 range.", words: "ip cidr netmask" }
+- { id: ports, name: Port finder, group: Network, color: "#4cc9f0", does: "Look up the common ports for Windows, Linux and homelab services.", words: "tcp udp firewall rdp ldap" }
+- { id: time, name: Timestamp converter, group: Active Directory, color: "#ffc933", does: "Turn lastLogon and Unix timestamps into dates you can read.", words: "filetime epoch lastlogontimestamp pwdlastset" }
+- { id: uac, name: Account flags decoder, group: Active Directory, color: "#ffc933", home: true, does: "See what a userAccountControl number such as 66050 means.", words: "uac useraccountcontrol disabled ldap" }
+- { id: cron, name: Cron explainer, group: Automation, color: "#b9a2ff", home: true, does: "Check a cron schedule and see its next five runs.", words: "crontab schedule linux" }
+- { id: encode, name: Base64 encoder, group: Automation, color: "#b9a2ff", does: "Encode or decode text and PowerShell encoded commands.", words: "encodedcommand utf16 decode" }
+- { id: json, name: JSON formatter, group: Automation, color: "#b9a2ff", does: "Tidy, shrink and check JSON.", words: "pretty print validate minify" }
+- { id: compose, name: Docker run to Compose, group: DevOps, color: "#5fe0c5", home: true, does: "Turn a docker run command into a compose.yaml file.", words: "docker container yaml convert" }
+- { id: k8s, name: Kubernetes sizing, group: DevOps, color: "#5fe0c5", does: "How many nodes your pods need.", words: "k8s aks eks pods cpu memory requests cluster" }
+- { id: schedule, name: Pipeline schedule, group: DevOps, color: "#5fe0c5", does: "Build a schedule for GitHub Actions or Azure Pipelines in your time zone.", words: "cron workflow yaml ci cd utc" }
+- { id: vnet, name: Cloud network planner, group: Cloud architecture, color: "#5b9dff", does: "Split a network into subnets for Azure, AWS or Google Cloud.", words: "vnet vpc cidr subnet reserved" }
+- { id: combined, name: Combined SLA, group: Cloud architecture, color: "#5b9dff", does: "The real uptime when one service depends on others.", words: "availability composite redundancy nines" }
+- { id: names, name: Azure resource names, group: Cloud architecture, color: "#5b9dff", does: "Consistent names, checked against Azure's rules.", words: "naming convention caf storage account key vault" }
+- { id: tfstart, name: Terraform starter, group: Infrastructure as Code, color: "#e59bff", home: true, does: "A clean main.tf for Azure, AWS, Google Cloud or Proxmox.", words: "iac opentofu provider backend state" }
+- { id: tfvars, name: JSON to Terraform, group: Infrastructure as Code, color: "#e59bff", does: "Turn JSON into tfvars or typed variables.", words: "iac hcl opentofu convert variables" }
+- { id: mcp, name: MCP server setup, group: AI, color: "#ffe56b", home: true, does: "Write the config that connects an AI assistant to a tool.", words: "model context protocol claude cursor vs code agent json" }
+- { id: agents, name: AGENTS.md builder, group: AI, color: "#ffe56b", does: "Safety rules and instructions for AI coding agents.", words: "claude copilot cursor codex instructions guardrails" }
+- { id: gpu, name: Local AI memory, group: AI, color: "#ffe56b", does: "Check whether a model fits on your graphics card.", words: "llm vram gpu ollama quantization context" }
+- { id: tokens, name: AI cost estimate, group: AI, color: "#ffe56b", does: "Monthly cost from tokens, requests and price.", words: "llm api token price budget" }
+- { id: chmod, name: Linux permissions, group: Security, color: "#6fdc8c", does: "Work out chmod numbers by ticking boxes.", words: "chmod octal rwx" }
+- { id: password, name: Password generator, group: Security, color: "#6fdc8c", does: "Random passwords made in your browser and never sent anywhere.", words: "secure random" }
+- { id: copy, name: Copy time estimate, group: Storage, color: "#ff9457", does: "How long that file copy will take over your network link.", words: "transfer speed bandwidth" }
+- { id: raid, name: RAID calculator, group: Storage, color: "#ff9457", does: "Usable space and how many disks you can lose.", words: "disk array nas parity" }
+- { id: uptime, name: Uptime calculator, group: Reliability, color: "#ff85b3", does: "How much downtime 99.9% really allows.", words: "sla nines downtime availability" }

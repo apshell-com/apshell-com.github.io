@@ -1,5 +1,0 @@
-{%- if include.post.image -%}
-<img src="{{ include.post.image | relative_url }}" alt="" loading="lazy">
-{%- else -%}
-<pre aria-hidden="true">{{ include.post.cover | escape }}</pre>
-{%- endif -%}

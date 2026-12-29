@@ -6,9 +6,10 @@ sitemap: false
 {%- for p in site.posts -%}
 {"t":{{ p.title | jsonify }},"d":{{ p.description | jsonify }},"k":{{ p.tags | join: " " | append: " " | append: p.categories[0] | jsonify }},"u":{{ p.url | relative_url | jsonify }},"y":"Post"},
 {%- endfor -%}
-{"t":"Subnet calculator","d":"Network, broadcast, mask and usable hosts.","k":"ip cidr network tool","u":{{ '/tools.html#subnet' | relative_url | jsonify }},"y":"Tool"},
-{"t":"Password generator","d":"Random passwords made in your browser.","k":"secure random tool","u":{{ '/tools.html#password' | relative_url | jsonify }},"y":"Tool"},
-{"t":"Copy time estimate","d":"How long a file copy will take.","k":"transfer speed network bandwidth tool","u":{{ '/tools.html#copy' | relative_url | jsonify }},"y":"Tool"},
+{%- for t in site.data.tools -%}
+{%- capture u -%}/tools.html#{{ t.id }}{%- endcapture -%}
+{"t":{{ t.name | jsonify }},"d":{{ t.does | jsonify }},"k":{{ t.words | append: " tool " | append: t.group | jsonify }},"u":{{ u | relative_url | jsonify }},"y":"Tool"},
+{%- endfor -%}
 {%- for i in site.data.scripts -%}
 {%- capture u -%}{% include codeurl.html item=i %}{%- endcapture -%}
 {"t":{{ i.name | jsonify }},"d":{{ i.does | jsonify }},"k":{{ i.group | jsonify }},"u":{{ u | strip | jsonify }},"y":"Script"},

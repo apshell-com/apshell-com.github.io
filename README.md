@@ -29,6 +29,8 @@ source: "https://github.com/amolsp777/PowerShell_Scripts"
 - Topics and their colors: `_data/categories.yml`. A post's category must match a name there to get its color and its place in the rack.
 - Scripts: `_data/scripts.yml`
 - Projects: `_data/projects.yml`
+- Colors and drawings for script and project groups: `_data/groups.yml`
+- Tools navigator: `_data/tools.yml`, with the tools themselves in `tools.html` and `assets/tools.js`
 - Menu and contact links: `_data/menu.yml` and `_data/contact.yml`
 - About: `about.html`
 - Site name, address and description: `_config.yml`

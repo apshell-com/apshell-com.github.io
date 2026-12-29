@@ -60,6 +60,9 @@ const commands = {
   "Get-Script": { about: "List scripts, such as Get-Script disk", async run(a) {
     listItems(search((await load()).filter(i => i.y === "Script"), a), "No scripts match. Try Get-Script on its own.");
   } },
+  "Get-Tool": { about: "List tools, such as Get-Tool cron", async run(a) {
+    listItems(search((await load()).filter(i => i.y === "Tool"), a), "No tools match. Try Get-Tool on its own.");
+  } },
   "Get-Random": { about: "Pick a post for me", async run() {
     const posts = (await load()).filter(i => i.y === "Post"), i = posts[Math.floor(Math.random() * posts.length)];
     if (i) { last = [i]; say("1  ", el("a", { href: i.u, textContent: i.t })); dim(i.d); }

@@ -3,31 +3,319 @@ title: Tools
 layout: page
 permalink: /tools.html
 script: /assets/tools.js
-description: "A subnet calculator, a password generator and a copy time estimate."
+description: "Small tools for admins, DevOps, cloud, Terraform and AI work, all in your browser."
+intro: "Everything here runs in your browser. Nothing you type leaves this page."
 ---
-<h1>Tools</h1>
-<p class="intro">Everything here runs in your browser. Nothing you type leaves this page.</p>
+<div class="bench">
+<div class="picker">
+  <div class="pick-small"><label for="pick">Choose a tool</label><select id="pick">{% assign gs = site.data.tools | group_by: "group" %}{% for g in gs %}<optgroup label="{{ g.name }}">{% for t in g.items %}<option value="{{ t.id }}">{{ t.name }}</option>{% endfor %}</optgroup>{% endfor %}</select></div>
+  <nav class="pick-big" id="picks" aria-label="Tools">
+    <label class="hide" for="pick-q">Find a tool</label>
+    <input id="pick-q" type="search" placeholder="Find a tool" autocomplete="off" spellcheck="false">
+    {%- assign gs = site.data.tools | group_by: "group" %}
+    {%- for g in gs %}
+    <div class="pick-group"><h2 class="plug" style="--c:{{ g.items[0].color }}">{{ g.name }}</h2>
+    <ul>{% for t in g.items %}<li data-text="{{ t.name }} {{ t.words }} {{ t.group }}"><a href="#{{ t.id }}">{{ t.name }}</a></li>{% endfor %}</ul></div>
+    {%- endfor %}
+    <p id="pick-none" class="msg" hidden>No tool matches.</p>
+  </nav>
+</div>
 <div class="tools">
 <section id="subnet" class="tool">
-  <h2>Subnet calculator</h2>
-  <label for="cidr">IPv4 address and prefix</label>
+{%- assign t = site.data.tools | where: "id", "subnet" | first %}
+<header style="--c:{{ t.color }}"><h2 tabindex="-1">{{ t.name }}</h2><p>{{ t.does }}</p></header>
+<div class="tool-body">
+<label for="cidr">IPv4 address and prefix</label>
   <input id="cidr" type="text" value="192.168.10.37/26" inputmode="text" autocomplete="off" spellcheck="false" aria-describedby="cidr-msg">
   <p id="cidr-msg" class="msg" role="status"></p>
   <div class="bits" id="bits" aria-hidden="true"></div>
   <dl id="net"></dl>
+</div>
+</section>
+<section id="ports" class="tool">
+{%- assign t = site.data.tools | where: "id", "ports" | first %}
+<header style="--c:{{ t.color }}"><h2 tabindex="-1">{{ t.name }}</h2><p>{{ t.does }}</p></header>
+<div class="tool-body">
+<label for="port-q">Service or port number</label>
+<input id="port-q" type="text" value="" placeholder="Try 3389 or LDAP" autocomplete="off" spellcheck="false">
+<p class="msg" id="port-msg" role="status"></p>
+<div class="scroll"><table><thead><tr><th>Port</th><th>Type</th><th>Service</th></tr></thead><tbody id="port-list"></tbody></table></div>
+</div>
+</section>
+<section id="time" class="tool">
+{%- assign t = site.data.tools | where: "id", "time" | first %}
+<header style="--c:{{ t.color }}"><h2 tabindex="-1">{{ t.name }}</h2><p>{{ t.does }}</p></header>
+<div class="tool-body">
+<label for="stamp">Timestamp</label>
+<input id="stamp" type="text" inputmode="numeric" value="" autocomplete="off" spellcheck="false" aria-describedby="stamp-msg">
+<p class="msg" id="stamp-msg" role="status"></p>
+<p class="row"><button type="button" class="plain" id="stamp-now">Use the time now</button></p>
+<dl class="facts" id="stamp-out"></dl>
+<p class="msg">It works out the type from the length: Unix seconds, Unix milliseconds or the Windows format that Active Directory uses.</p>
+</div>
+</section>
+<section id="uac" class="tool">
+{%- assign t = site.data.tools | where: "id", "uac" | first %}
+<header style="--c:{{ t.color }}"><h2 tabindex="-1">{{ t.name }}</h2><p>{{ t.does }}</p></header>
+<div class="tool-body">
+<label for="uac-n">userAccountControl value</label>
+<input id="uac-n" type="text" inputmode="numeric" value="66050" autocomplete="off" aria-describedby="uac-msg">
+<p class="msg" id="uac-msg" role="status"></p>
+<fieldset><legend>Flags</legend><div class="flags" id="uac-flags"></div></fieldset>
+</div>
+</section>
+<section id="cron" class="tool">
+{%- assign t = site.data.tools | where: "id", "cron" | first %}
+<header style="--c:{{ t.color }}"><h2 tabindex="-1">{{ t.name }}</h2><p>{{ t.does }}</p></header>
+<div class="tool-body">
+<label for="cron-x">Cron schedule</label>
+<input id="cron-x" type="text" value="30 2 * * 1-5" autocomplete="off" spellcheck="false" aria-describedby="cron-msg">
+<p class="msg" id="cron-msg" role="status"></p>
+<p class="row"><button type="button" class="plain" data-cron="*/15 * * * *">Every 15 minutes</button><button type="button" class="plain" data-cron="0 2 * * *">Daily at 2:00</button><button type="button" class="plain" data-cron="0 3 * * 0">Sundays at 3:00</button><button type="button" class="plain" data-cron="0 0 1 * *">First of the month</button></p>
+<div class="fields" id="cron-fields"></div>
+<h3>Next five runs</h3>
+<ol id="cron-next"></ol>
+<p class="msg">Times use your computer's time zone. Your server may use another one.</p>
+</div>
+</section>
+<section id="encode" class="tool">
+{%- assign t = site.data.tools | where: "id", "encode" | first %}
+<header style="--c:{{ t.color }}"><h2 tabindex="-1">{{ t.name }}</h2><p>{{ t.does }}</p></header>
+<div class="tool-body">
+<div class="row"><span><label for="enc-way">Action</label><select id="enc-way"><option value="e">Encode to Base64</option><option value="d">Decode from Base64</option></select></span>
+<span><label for="enc-kind">Text type</label><select id="enc-kind"><option value="16">PowerShell command (UTF-16)</option><option value="8">Normal text (UTF-8)</option></select></span></div>
+<label for="enc-in">Your text</label>
+<textarea id="enc-in" rows="4" spellcheck="false">Get-Service | Where-Object Status -eq 'Stopped'</textarea>
+<label for="enc-out">Result</label>
+<textarea id="enc-out" rows="4" readonly></textarea>
+<p class="row"><button type="button" class="button" data-copy="enc-out">Copy result</button></p>
+<p class="msg" id="enc-msg" role="status"></p>
+<p class="msg">PowerShell runs encoded commands with <code>powershell -EncodedCommand</code>. Base64 only changes the format. It doesn't hide or protect anything.</p>
+</div>
+</section>
+<section id="json" class="tool">
+{%- assign t = site.data.tools | where: "id", "json" | first %}
+<header style="--c:{{ t.color }}"><h2 tabindex="-1">{{ t.name }}</h2><p>{{ t.does }}</p></header>
+<div class="tool-body">
+<label for="json-in">JSON</label>
+<textarea id="json-in" rows="12" spellcheck="false" aria-describedby="json-msg">{"server":"web01","roles":["iis","dns"],"online":true}</textarea>
+<p class="msg" id="json-msg" role="status"></p>
+<p class="row"><button type="button" class="button" id="json-tidy">Tidy</button><button type="button" class="plain" id="json-min">Shrink</button><button type="button" class="plain" data-copy="json-in">Copy</button></p>
+</div>
+</section>
+<section id="compose" class="tool">
+{%- assign t = site.data.tools | where: "id", "compose" | first %}
+<header style="--c:{{ t.color }}"><h2 tabindex="-1">{{ t.name }}</h2><p>{{ t.does }}</p></header>
+<div class="tool-body">
+<label for="run-in">docker run command</label>
+<textarea id="run-in" rows="6" spellcheck="false" aria-describedby="run-msg">docker run -d --name grafana -p 3000:3000 -v grafana-data:/var/lib/grafana -e TZ=America/Chicago --restart unless-stopped grafana/grafana:latest</textarea>
+<p class="msg" id="run-msg" role="status"></p>
+<label for="run-out">Result</label>
+<textarea id="run-out" rows="16" readonly spellcheck="false"></textarea>
+<p class="row"><button type="button" class="button" data-copy="run-out">Copy result</button></p>
+</div>
+</section>
+<section id="k8s" class="tool">
+{%- assign t = site.data.tools | where: "id", "k8s" | first %}
+<header style="--c:{{ t.color }}"><h2 tabindex="-1">{{ t.name }}</h2><p>{{ t.does }}</p></header>
+<div class="tool-body">
+<div class="row"><span><label for="k-pods">Pods</label><input id="k-pods" type="number" min="1" value="30"></span>
+<span><label for="k-cpu">CPU request per pod, in millicores</label><input id="k-cpu" type="number" min="1" value="250"></span>
+<span><label for="k-mem">Memory request per pod, in MiB</label><input id="k-mem" type="number" min="1" value="512"></span></div>
+<div class="row"><span><label for="k-ncpu">CPUs per node</label><input id="k-ncpu" type="number" min="1" value="4"></span>
+<span><label for="k-nmem">Memory per node, in GiB</label><input id="k-nmem" type="number" min="1" value="16"></span>
+<span><label for="k-max">Most pods allowed per node</label><input id="k-max" type="number" min="1" value="110"></span></div>
+<label for="k-sys">Kept for the system: <output id="k-sys-out" for="k-sys">15</output>% of each node</label>
+<input id="k-sys" type="range" min="0" max="50" value="15">
+<label class="check"><input type="checkbox" id="k-spare" checked> Add one spare node for updates and failures</label>
+<p class="big" id="k-out" role="status"></p>
+<dl class="facts" id="k-facts"></dl>
+</div>
+</section>
+<section id="schedule" class="tool">
+{%- assign t = site.data.tools | where: "id", "schedule" | first %}
+<header style="--c:{{ t.color }}"><h2 tabindex="-1">{{ t.name }}</h2><p>{{ t.does }}</p></header>
+<div class="tool-body">
+<div class="row"><span><label for="s-for">Pipeline</label><select id="s-for"><option value="gh">GitHub Actions</option><option value="az">Azure Pipelines</option></select></span>
+<span><label for="s-time">Time</label><input id="s-time" type="time" value="02:17" required></span>
+<span><label for="s-zone">Time zone</label><select id="s-zone"></select></span></div>
+<fieldset><legend>Days</legend><div class="days" id="s-days"></div></fieldset>
+<p class="msg" id="s-msg" role="status"></p>
+<label for="s-out">Result</label>
+<textarea id="s-out" rows="9" readonly spellcheck="false"></textarea>
+<p class="row"><button type="button" class="button" data-copy="s-out">Copy result</button></p>
+<p class="msg" id="s-note"></p>
+</div>
+</section>
+<section id="vnet" class="tool">
+{%- assign t = site.data.tools | where: "id", "vnet" | first %}
+<header style="--c:{{ t.color }}"><h2 tabindex="-1">{{ t.name }}</h2><p>{{ t.does }}</p></header>
+<div class="tool-body">
+<div class="row"><span><label for="v-net">Network range</label><input id="v-net" type="text" value="10.20.0.0/22" autocomplete="off" spellcheck="false" aria-describedby="v-msg"><span class="msg" id="v-msg" role="status"></span></span>
+<span><label for="v-cloud">Cloud</label><select id="v-cloud"><option value="az">Azure</option><option value="aws">AWS</option><option value="gcp">Google Cloud</option></select></span></div>
+<label for="v-list">Subnets, one per line: name, then addresses needed</label>
+<textarea id="v-list" rows="5" spellcheck="false">web 100
+app 200
+data 50
+management 10</textarea>
+<div class="scroll"><table><thead><tr><th>Subnet</th><th>Range</th><th>Needed</th><th>Usable</th></tr></thead><tbody id="v-out"></tbody></table></div>
+<p class="msg" id="v-note"></p>
+</div>
+</section>
+<section id="combined" class="tool">
+{%- assign t = site.data.tools | where: "id", "combined" | first %}
+<header style="--c:{{ t.color }}"><h2 tabindex="-1">{{ t.name }}</h2><p>{{ t.does }}</p></header>
+<div class="tool-body">
+<label for="c-list">Services, one per line: name, then uptime percent</label>
+<textarea id="c-list" rows="5" spellcheck="false" aria-describedby="c-msg">Web app 99.95
+Database 99.99
+Storage 99.9 x2</textarea>
+<p class="msg" id="c-msg" role="status"></p>
+<p class="msg">Add <code>x2</code> when two copies run and either one can do the job.</p>
+<p class="big" id="c-out" role="status"></p>
+<dl class="facts" id="c-facts"></dl>
+<p class="msg">This assumes every service is needed and that failures aren't linked. Shared causes, such as a regional outage, make the real figure lower.</p>
+</div>
+</section>
+<section id="names" class="tool">
+{%- assign t = site.data.tools | where: "id", "names" | first %}
+<header style="--c:{{ t.color }}"><h2 tabindex="-1">{{ t.name }}</h2><p>{{ t.does }}</p></header>
+<div class="tool-body">
+<div class="row"><span><label for="n-app">Workload</label><input id="n-app" type="text" value="payroll" autocomplete="off" spellcheck="false"></span>
+<span><label for="n-env">Environment</label><select id="n-env"><option>dev</option><option>test</option><option>stage</option><option selected>prod</option></select></span>
+<span><label for="n-reg">Region</label><input id="n-reg" type="text" value="eus" autocomplete="off" spellcheck="false"></span>
+<span><label for="n-num">Number</label><input id="n-num" type="text" value="001" autocomplete="off" maxlength="4"></span></div>
+<div class="scroll"><table><thead><tr><th>Resource</th><th>Name</th><th>Check</th></tr></thead><tbody id="n-out"></tbody></table></div>
+<p class="msg">Uses Microsoft's suggested abbreviations. Names marked "must be unique" have to be free across all of Azure, and this page can't check that.</p>
+</div>
+</section>
+<section id="tfstart" class="tool">
+{%- assign t = site.data.tools | where: "id", "tfstart" | first %}
+<header style="--c:{{ t.color }}"><h2 tabindex="-1">{{ t.name }}</h2><p>{{ t.does }}</p></header>
+<div class="tool-body">
+<div class="row"><span><label for="t-for">Provider</label><select id="t-for"><option value="azurerm">Azure</option><option value="aws">AWS</option><option value="google">Google Cloud</option><option value="proxmox">Proxmox VE</option></select></span>
+<span><label for="t-app">Project name</label><input id="t-app" type="text" value="homelab" autocomplete="off" spellcheck="false"></span>
+<span><label for="t-state">Where to keep state</label><select id="t-state"><option value="local">This computer</option><option value="azurerm">Azure Storage</option><option value="s3">Amazon S3</option><option value="gcs">Google Cloud Storage</option></select></span></div>
+<label for="t-out">Result</label>
+<textarea id="t-out" rows="26" readonly spellcheck="false"></textarea>
+<p class="row"><button type="button" class="button" data-copy="t-out">Copy result</button></p>
+<p class="msg">Provider versions checked in December 2026. Run <code>terraform plan</code> and read it before you apply anything.</p>
+</div>
+</section>
+<section id="tfvars" class="tool">
+{%- assign t = site.data.tools | where: "id", "tfvars" | first %}
+<header style="--c:{{ t.color }}"><h2 tabindex="-1">{{ t.name }}</h2><p>{{ t.does }}</p></header>
+<div class="tool-body">
+<label for="h-kind">Make</label>
+<select id="h-kind"><option value="vals">Values for terraform.tfvars</option><option value="vars">Typed variables for variables.tf</option></select>
+<label for="h-in">JSON</label>
+<textarea id="h-in" rows="9" spellcheck="false" aria-describedby="h-msg">{
+  "location": "eastus",
+  "vm_count": 3,
+  "enable_backup": true,
+  "zones": ["1", "2"],
+  "tags": { "owner": "amol", "env": "prod" }
+}</textarea>
+<p class="msg" id="h-msg" role="status"></p>
+<label for="h-out">Result</label>
+<textarea id="h-out" rows="14" readonly spellcheck="false"></textarea>
+<p class="row"><button type="button" class="button" data-copy="h-out">Copy result</button></p>
+</div>
+</section>
+<section id="mcp" class="tool">
+{%- assign t = site.data.tools | where: "id", "mcp" | first %}
+<header style="--c:{{ t.color }}"><h2 tabindex="-1">{{ t.name }}</h2><p>{{ t.does }}</p></header>
+<div class="tool-body">
+<div class="row"><span><label for="m-app">Assistant</label><select id="m-app"><option value="claude">Claude Code</option><option value="vscode">VS Code</option><option value="cursor">Cursor</option></select></span>
+<span><label for="m-name">Server name</label><input id="m-name" type="text" value="my-server" autocomplete="off" spellcheck="false"></span>
+<span><label for="m-kind">Runs</label><select id="m-kind"><option value="stdio">On this computer</option><option value="http">At a web address</option></select></span></div>
+<div id="m-local"><label for="m-cmd">Command to start it</label><input id="m-cmd" type="text" value="npx -y @example/mcp-server" autocomplete="off" spellcheck="false"></div>
+<div id="m-remote" hidden><label for="m-url">Address</label><input id="m-url" type="text" value="https://example.com/mcp" autocomplete="off" spellcheck="false"></div>
+<label for="m-env">Name of the environment variable that holds the key, if it needs one</label>
+<input id="m-env" type="text" value="MY_SERVER_TOKEN" autocomplete="off" spellcheck="false">
+<p class="msg" id="m-msg" role="status"></p>
+<label for="m-out">Result</label>
+<textarea id="m-out" rows="14" readonly spellcheck="false"></textarea>
+<p class="row"><button type="button" class="button" data-copy="m-out">Copy result</button></p>
+<p class="msg" id="m-note"></p>
+<p class="msg">An MCP server can act with whatever access you give it. Use ones you trust, with a key that has the fewest rights.</p>
+</div>
+</section>
+<section id="agents" class="tool">
+{%- assign t = site.data.tools | where: "id", "agents" | first %}
+<header style="--c:{{ t.color }}"><h2 tabindex="-1">{{ t.name }}</h2><p>{{ t.does }}</p></header>
+<div class="tool-body">
+<label for="a-what">What this repo is</label>
+<input id="a-what" type="text" value="Terraform code for our Azure landing zone" autocomplete="off">
+<div class="row"><span><label for="a-check">Command that checks the code</label><input id="a-check" type="text" value="terraform fmt -check && terraform validate" autocomplete="off" spellcheck="false"></span>
+<span><label for="a-test">Command that runs the tests</label><input id="a-test" type="text" value="terraform test" autocomplete="off" spellcheck="false"></span></div>
+<fieldset><legend>Rules</legend><div class="flags one" id="a-rules"></div></fieldset>
+<label for="a-out">Result</label>
+<textarea id="a-out" rows="22" readonly spellcheck="false"></textarea>
+<p class="row"><button type="button" class="button" data-copy="a-out">Copy result</button></p>
+<p class="msg">Save it as <code>AGENTS.md</code> in the top folder of the repo. These are instructions, not a lock: also limit what the agent's account can do.</p>
+</div>
+</section>
+<section id="gpu" class="tool">
+{%- assign t = site.data.tools | where: "id", "gpu" | first %}
+<header style="--c:{{ t.color }}"><h2 tabindex="-1">{{ t.name }}</h2><p>{{ t.does }}</p></header>
+<div class="tool-body">
+<div class="row"><span><label for="g-size">Model size, in billions of parameters</label><input id="g-size" type="number" min="0.1" step="any" value="8"></span>
+<span><label for="g-q">Compression</label><select id="g-q"><option value="16">None, 16-bit</option><option value="8.5">8-bit</option><option value="5.7">5-bit</option><option value="4.8" selected>4-bit</option></select></span>
+<span><label for="g-ctx">Context, in tokens</label><select id="g-ctx"><option>4096</option><option selected>8192</option><option>16384</option><option>32768</option><option>65536</option><option>131072</option></select></span>
+<span><label for="g-card">Your graphics memory, in GB</label><input id="g-card" type="number" min="1" step="any" value="12"></span></div>
+<p class="big" id="g-out" role="status"></p>
+<div class="meter" id="g-bar" aria-hidden="true"></div>
+<dl class="facts" id="g-facts"></dl>
+<p class="msg">A rough guide, usually within a few GB. Newer designs can use much less memory for context, so check the model's own page.</p>
+</div>
+</section>
+<section id="tokens" class="tool">
+{%- assign t = site.data.tools | where: "id", "tokens" | first %}
+<header style="--c:{{ t.color }}"><h2 tabindex="-1">{{ t.name }}</h2><p>{{ t.does }}</p></header>
+<div class="tool-body">
+<div class="row"><span><label for="p-req">Requests each day</label><input id="p-req" type="number" min="0" value="500"></span>
+<span><label for="p-in">Input tokens per request</label><input id="p-in" type="number" min="0" value="3000"></span>
+<span><label for="p-outk">Output tokens per request</label><input id="p-outk" type="number" min="0" value="500"></span></div>
+<div class="row"><span><label for="p-ip">Input price per million tokens</label><input id="p-ip" type="number" min="0" step="any" value="3"></span>
+<span><label for="p-op">Output price per million tokens</label><input id="p-op" type="number" min="0" step="any" value="15"></span>
+<span><label for="p-cp">Cached input price per million</label><input id="p-cp" type="number" min="0" step="any" value="0.3"></span></div>
+<label for="p-hit">Input that comes from the cache: <output id="p-hit-out" for="p-hit">0</output>%</label>
+<input id="p-hit" type="range" min="0" max="100" step="5" value="0">
+<p class="big" id="p-out" role="status"></p>
+<dl class="facts" id="p-facts"></dl>
+<p class="msg">The prices are only examples. Enter the current ones from your provider. A thousand tokens is roughly 750 English words.</p>
+</div>
+</section>
+<section id="chmod" class="tool">
+{%- assign t = site.data.tools | where: "id", "chmod" | first %}
+<header style="--c:{{ t.color }}"><h2 tabindex="-1">{{ t.name }}</h2><p>{{ t.does }}</p></header>
+<div class="tool-body">
+<label for="mode">Number</label>
+<input id="mode" type="text" inputmode="numeric" value="755" maxlength="3" autocomplete="off" aria-describedby="mode-msg">
+<p class="msg" id="mode-msg" role="status"></p>
+<table class="perm"><tbody id="perm"><tr><th scope="row">Owner</th><td><label><input type="checkbox" data-bit="256"><span class="hide">Owner: </span>Read</label></td><td><label><input type="checkbox" data-bit="128"><span class="hide">Owner: </span>Write</label></td><td><label><input type="checkbox" data-bit="64"><span class="hide">Owner: </span>Run</label></td></tr><tr><th scope="row">Group</th><td><label><input type="checkbox" data-bit="32"><span class="hide">Group: </span>Read</label></td><td><label><input type="checkbox" data-bit="16"><span class="hide">Group: </span>Write</label></td><td><label><input type="checkbox" data-bit="8"><span class="hide">Group: </span>Run</label></td></tr><tr><th scope="row">Everyone</th><td><label><input type="checkbox" data-bit="4"><span class="hide">Everyone: </span>Read</label></td><td><label><input type="checkbox" data-bit="2"><span class="hide">Everyone: </span>Write</label></td><td><label><input type="checkbox" data-bit="1"><span class="hide">Everyone: </span>Run</label></td></tr></tbody></table>
+<p class="pw" id="mode-out"></p>
+<p class="row"><button type="button" class="button" data-copy="mode-cmd">Copy command</button></p>
+</div>
 </section>
 <section id="password" class="tool">
-  <h2>Password generator</h2>
-  <label for="len">Length: <output id="len-out" for="len">24</output> characters</label>
+{%- assign t = site.data.tools | where: "id", "password" | first %}
+<header style="--c:{{ t.color }}"><h2 tabindex="-1">{{ t.name }}</h2><p>{{ t.does }}</p></header>
+<div class="tool-body">
+<label for="len">Length: <output id="len-out" for="len">24</output> characters</label>
   <input id="len" type="range" min="12" max="64" value="24">
   <label class="check"><input type="checkbox" id="sym" checked> Include symbols</label>
   <p class="pw" id="pw"></p>
   <p class="row"><button type="button" class="button" id="pw-copy">Copy password</button><button type="button" class="plain" id="pw-new">Make another</button></p>
   <p class="msg" id="pw-msg" role="status"></p>
+</div>
 </section>
 <section id="copy" class="tool">
-  <h2>Copy time estimate</h2>
-  <div class="row"><span><label for="size">Data to copy</label><input id="size" type="number" min="0" step="any" value="500"></span>
+{%- assign t = site.data.tools | where: "id", "copy" | first %}
+<header style="--c:{{ t.color }}"><h2 tabindex="-1">{{ t.name }}</h2><p>{{ t.does }}</p></header>
+<div class="tool-body">
+<div class="row"><span><label for="size">Data to copy</label><input id="size" type="number" min="0" step="any" value="500"></span>
   <span><label for="unit">Unit</label><select id="unit"><option value="1e6">MB</option><option value="1e9" selected>GB</option><option value="1e12">TB</option></select></span></div>
   <label for="speed">Network link</label>
   <select id="speed"><option value="1e8">100 Mbps</option><option value="1e9" selected>1 Gbps</option><option value="2.5e9">2.5 Gbps</option><option value="1e10">10 Gbps</option><option value="2.5e10">25 Gbps</option></select>
@@ -35,5 +323,32 @@ description: "A subnet calculator, a password generator and a copy time estimate
   <input id="eff" type="range" min="10" max="100" step="5" value="70">
   <p class="big" id="eta" role="status"></p>
   <p class="msg">Small files, antivirus and slow disks can make a copy take much longer.</p>
+</div>
 </section>
+<section id="raid" class="tool">
+{%- assign t = site.data.tools | where: "id", "raid" | first %}
+<header style="--c:{{ t.color }}"><h2 tabindex="-1">{{ t.name }}</h2><p>{{ t.does }}</p></header>
+<div class="tool-body">
+<div class="row"><span><label for="raid-l">RAID level</label><select id="raid-l"><option value="0">RAID 0, no protection</option><option value="1">RAID 1, mirror</option><option value="5" selected>RAID 5, one parity disk</option><option value="6">RAID 6, two parity disks</option><option value="10">RAID 10, striped mirrors</option></select></span>
+<span><label for="raid-n">Number of disks</label><input id="raid-n" type="number" min="2" max="48" value="4"></span>
+<span><label for="raid-s">Size of each disk, in TB</label><input id="raid-s" type="number" min="0" step="any" value="8"></span></div>
+<div class="drives" id="raid-d" aria-hidden="true"></div>
+<p class="big" id="raid-out" role="status"></p>
+<dl class="facts" id="raid-f"></dl>
+<p class="msg">RAID keeps you running when a disk fails. It isn't a backup.</p>
+</div>
+</section>
+<section id="uptime" class="tool">
+{%- assign t = site.data.tools | where: "id", "uptime" | first %}
+<header style="--c:{{ t.color }}"><h2 tabindex="-1">{{ t.name }}</h2><p>{{ t.does }}</p></header>
+<div class="tool-body">
+<label for="sla">Uptime target, in percent</label>
+<input id="sla" type="number" min="0" max="100" step="any" value="99.9" aria-describedby="sla-msg">
+<p class="msg" id="sla-msg" role="status"></p>
+<p class="row"><button type="button" class="plain" data-sla="99">99%</button><button type="button" class="plain" data-sla="99.9">99.9%</button><button type="button" class="plain" data-sla="99.95">99.95%</button><button type="button" class="plain" data-sla="99.99">99.99%</button><button type="button" class="plain" data-sla="99.999">99.999%</button></p>
+<h3>Downtime allowed</h3>
+<dl class="facts" id="sla-out"></dl>
+</div>
+</section>
+</div>
 </div>

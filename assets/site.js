@@ -35,7 +35,7 @@ const search = (items, text) => {
 };
 async function drawSearch() {
   const items = await load();
-  const hits = q.value.trim() ? search(items, q.value).slice(0, 9) : items.filter(i => i.y === "Post" || i.y === "Tool").slice(0, 6);
+  const hits = q.value.trim() ? search(items, q.value).slice(0, 9) : items.filter(i => i.y === "Post").slice(0, 6);
   found.replaceChildren(...hits.map(i => el("a", { href: i.u },
     el("strong", { textContent: i.t }), el("span", { textContent: i.y }), el("small", { textContent: i.d }))));
   if (!hits.length) found.append(el("p", { textContent: "Nothing matches. Try a shorter word, such as disk." }));
@@ -92,17 +92,31 @@ document.querySelectorAll(".body div.highlighter-rouge").forEach(box => {
 });
 document.querySelectorAll(".body table").forEach(t => { const w = el("div", { className: "scroll", tabIndex: 0 }); t.replaceWith(w); w.append(t); });
 
-/* Filter tabs on Scripts and Projects */
+/* Filters on Scripts and Projects */
 const filters = $("#filters");
 if (filters) {
-  const groups = [...document.querySelectorAll("[data-group]")];
+  const groups = [...document.querySelectorAll("[data-group]")], narrow = $("#narrow");
   const draw = () => {
     const now = groups.some(g => g.dataset.group === location.hash.slice(1)) ? location.hash.slice(1) : "all";
-    groups.forEach(g => { g.hidden = now !== "all" && g.dataset.group !== now; });
+    const words = norm(narrow ? narrow.value : "").split(/\s+/).filter(Boolean);
+    groups.forEach(g => {
+      let any = false;
+      g.querySelectorAll(".tile").forEach(t => {
+        t.hidden = !words.every(w => norm(t.dataset.text).includes(w));
+        any = any || !t.hidden;
+      });
+      g.hidden = !any || (now !== "all" && g.dataset.group !== now);
+    });
+    $("#none").hidden = groups.some(g => !g.hidden);
     filters.querySelectorAll("a").forEach(a => a.hash === "#" + now ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current"));
   };
-  filters.append(el("a", { href: "#all", textContent: "All" }), ...groups.map(g => el("a", { href: "#" + g.dataset.group, textContent: g.querySelector("h2").textContent })));
+  filters.append(el("a", { href: "#all", textContent: "All" }), ...groups.map(g => {
+    const a = el("a", { href: "#" + g.dataset.group, className: "plug", textContent: g.querySelector("h2").textContent });
+    a.style.setProperty("--c", g.style.getPropertyValue("--c"));
+    return a;
+  }));
   filters.hidden = false;
   addEventListener("hashchange", draw);
+  if (narrow) narrow.addEventListener("input", draw);
   draw();
 }

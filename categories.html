@@ -2,8 +2,8 @@
 title: Categories
 permalink: /categories/
 layout: page
+intro: "Every post, sorted by topic."
 ---
-<h1>Categories</h1>
 {%- assign cats = site.categories | sort %}
 {%- for c in cats %}
 <section class="group" id="{{ c[0] | slugify }}">
