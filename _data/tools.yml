@@ -24,5 +24,7 @@
 - { id: raid, name: RAID calculator, group: Storage, color: "#ff9457", does: "Usable space and how many disks you can lose.", words: "disk array nas parity" }
 - { id: uptime, name: Uptime calculator, group: Reliability, color: "#c5e063", does: "How much downtime 99.9% really allows.", words: "sla nines downtime availability" }
 - { id: filament, name: Filament settings, group: 3D printing, color: "#ff9ec4", home: true, does: "Temperatures, retraction and drying for each filament type.", words: "3d printer pla petg tpu abs asa nylon nozzle bed fan temperature retraction dry" }
+- { id: supports, name: Easy-peel supports, group: 3D printing, color: "#ff9ec4", does: "Support settings that snap off cleanly, with pictures you can adjust.", words: "3d printer support tree grid z distance interface overhang removal petg pla" }
+- { id: brims, name: Easy-peel brims, group: 3D printing, color: "#ff9ec4", does: "Hold the part down, then snap the brim off by hand.", words: "3d printer brim gap mouse ears raft skirt warping corners lifting adhesion petg" }
 - { id: calibrate, name: Printer calibration, group: 3D printing, color: "#ff9ec4", does: "Turn test prints into flow, speed, pressure advance and size settings.", words: "3d printer flow ratio esteps steps volumetric speed klipper marlin orca extrusion multiplier" }
 - { id: printcost, name: Print cost and filament, group: 3D printing, color: "#ff9ec4", does: "What a print costs, what's left on the spool, and colour change waste.", words: "3d printer price spool weight purge flush multicolor ams" }

@@ -365,6 +365,105 @@ Storage 99.9 x2</textarea>
 <p class="msg">These are starting points. The label on your spool and your slicer's profile come first. <a href="https://amolsp777.github.io/3D-Printing-Cheat-Sheet/">Open the full cheat sheet</a></p>
 </div>
 </section>
+<section id="supports" class="tool">
+{%- assign t = site.data.tools | where: "id", "supports" | first %}
+<header style="--c:{{ t.color }}"><h2 tabindex="-1">{{ t.name }}</h2><p>{{ t.does }}</p></header>
+<div class="tool-body" style="--c:{{ t.color }}">
+<div class="sidetabs"><div class="panes">
+<div role="tabpanel" id="pan-su" aria-labelledby="tab-su">
+<h3>Settings</h3>
+<div class="row"><span><label for="su-mat">Filament</label><select id="su-mat"><option value="PLA">PLA</option><option value="PETG">PETG</option><option value="ABS or ASA">ABS or ASA</option></select></span>
+<span><label for="su-app">Slicer</label><select id="su-app"><option value="orca" selected>OrcaSlicer or Bambu Studio</option><option value="prusa">PrusaSlicer</option><option value="cura">Cura</option></select></span></div>
+<div class="row"><span><label for="su-goal">What matters most</label><select id="su-goal"><option value="easy" selected>Easy removal</option><option value="even">A balance</option><option value="neat">Smooth underside</option></select></span>
+<span><label for="su-shape">Shape above the support</label><select id="su-shape"><option value="tree" selected>Curved or small areas</option><option value="grid">Large flat area</option></select></span></div>
+<dl class="facts" id="su-out"></dl>
+<p class="note-box" id="su-note"></p>
+<h3 class="sub">See the difference</h3>
+<div class="pic" id="su-pic"></div>
+<label for="su-try">Gap between support and part: <output id="su-try-out" for="su-try"></output></label>
+<input id="su-try" type="range" min="0" max="0.4" step="0.01">
+<p class="say" id="su-say" role="status"></p>
+<p class="row"><button type="button" class="button" id="su-peel">Peel it off</button></p>
+<p class="msg">The gap is drawn larger than real life so you can see it.</p>
+</div>
+<div role="tabpanel" id="pan-sn" aria-labelledby="tab-sn">
+<h3>Do I need them?</h3>
+<p>Move the slider to match how far the wall leans.</p>
+<div class="pic" id="sn-pic"></div>
+<label for="sn-a">Lean from upright: <output id="sn-a-out" for="sn-a">50</output>°</label>
+<input id="sn-a" type="range" min="0" max="85" step="5" value="50">
+<div class="row"><span><label for="sn-fan">Part cooling</label><select id="sn-fan"><option value="normal" selected>Normal</option><option value="good">Strong fan and PLA</option></select></span></div>
+<p class="say" id="sn-say" role="status"></p>
+<p class="msg">Turn the part first. A different position often needs no supports at all.</p>
+</div>
+<div role="tabpanel" id="pan-st" aria-labelledby="tab-st">
+<h3>Tree or grid</h3>
+<div class="pair"><figure><div class="pic" id="st-tree"></div><figcaption><strong>Tree</strong> For most prints: curves, figures and arms. It touches only where needed, so it's the easiest to remove.</figcaption></figure>
+<figure><div class="pic" id="st-grid"></div><figcaption><strong>Grid</strong> For large flat areas. It's steadier, but touches more and leaves more marks.</figcaption></figure></div>
+</div>
+<div role="tabpanel" id="pan-s2" aria-labelledby="tab-s2">
+<h3>Two-filament trick</h3>
+<p>PLA and PETG barely stick to each other. With a filament changer, use one as a thin layer under the other, and supports come off cleanly.</p>
+<div class="row"><span><label for="s2-mat">Your part is</label><select id="s2-mat"><option value="PETG">PETG</option><option value="PLA">PLA</option></select></span></div>
+<div class="pic" id="s2-pic"></div>
+<dl class="facts" id="s2-out"></dl>
+<p class="note-box">Use the other filament for the interface only, not for the whole support. Flush well between them, because leftovers make weak layers. Expect a longer print.</p>
+</div>
+<div role="tabpanel" id="pan-sp" aria-labelledby="tab-sp">
+<h3>Peel it off</h3>
+<ol class="steps"><li><strong>Let it cool fully.</strong> Warm plastic bends instead of snapping.</li><li><strong>Start at the thinnest part</strong> and work toward the thick side.</li><li><strong>Twist, don't pull.</strong> Grip the support with pliers and turn it gently.</li><li><strong>For trees, cut the trunk</strong> at the base with flush cutters, then peel the branches.</li><li><strong>Clean up</strong> with a deburring tool, then sand with 220 grit and 400 grit.</li></ol>
+<p class="note-box">Wear eye protection. Bits of support can fly off when they snap.</p>
+<p><a href="https://raw.githubusercontent.com/amolsp777/3D-Printing-Cheat-Sheet/main/images/04-I1Supports.png">Open the printable page</a> from the cheat sheet, with more pictures.</p>
+</div>
+<div role="tabpanel" id="pan-sf" aria-labelledby="tab-sf">
+<h3>Fix problems</h3>
+<dl class="fixes"><dt>It's stuck to the part</dt><dd>Raise the top gap by 0.05 mm, and check that the nozzle isn't too hot.</dd><dt>The underside droops or looks stringy</dt><dd>Lower the top gap by 0.05 mm, add an interface layer, and use more cooling if the filament allows it.</dd><dt>Marks up the side of the part</dt><dd>Raise the XY gap by 0.1 mm.</dd><dt>Supports fall over while printing</dt><dd>Add a brim to the supports, slow them down, or use thicker tree branches.</dd><dt>Supports in places you can't reach</dt><dd>Use support painting or blockers, and choose supports from the build plate only.</dd></dl>
+</div>
+</div>
+<div class="tabs" role="tablist" aria-label="Supports" aria-orientation="vertical"><button type="button" role="tab" id="tab-su" aria-controls="pan-su" data-tab="su">Settings</button><button type="button" role="tab" id="tab-sn" aria-controls="pan-sn" data-tab="sn">Do I need them?</button><button type="button" role="tab" id="tab-st" aria-controls="pan-st" data-tab="st">Tree or grid</button><button type="button" role="tab" id="tab-s2" aria-controls="pan-s2" data-tab="s2">Two-filament trick</button><button type="button" role="tab" id="tab-sp" aria-controls="pan-sp" data-tab="sp">Peel it off</button><button type="button" role="tab" id="tab-sf" aria-controls="pan-sf" data-tab="sf">Fix problems</button></div></div>
+</div>
+</section>
+<section id="brims" class="tool">
+{%- assign t = site.data.tools | where: "id", "brims" | first %}
+<header style="--c:{{ t.color }}"><h2 tabindex="-1">{{ t.name }}</h2><p>{{ t.does }}</p></header>
+<div class="tool-body" style="--c:{{ t.color }}">
+<div class="sidetabs"><div class="panes">
+<div role="tabpanel" id="pan-br" aria-labelledby="tab-br">
+<h3>Settings</h3>
+<div class="row"><span><label for="br-mat">Filament</label><select id="br-mat"><option value="PLA">PLA</option><option value="PETG">PETG</option><option value="ABS or ASA">ABS or ASA</option></select></span>
+<span><label for="br-app">Slicer</label><select id="br-app"><option value="orca" selected>OrcaSlicer or Bambu Studio</option><option value="prusa">PrusaSlicer</option><option value="cura">Cura</option></select></span></div>
+<div class="row"><span><label for="br-goal">What matters most</label><select id="br-goal"><option value="easy" selected>Easy removal</option><option value="hold">Strong hold</option></select></span>
+<span><label for="br-part">Your part</label><select id="br-part"><option value="any" selected>Ordinary shape</option><option value="corner">Sharp corners that lift</option><option value="tall">Tall or thin</option></select></span></div>
+<dl class="facts" id="br-out"></dl>
+<p class="note-box" id="br-note"></p>
+<h3 class="sub">See the difference</h3>
+<div class="pic" id="br-pic"></div>
+<label for="br-try">Gap between brim and part: <output id="br-try-out" for="br-try"></output></label>
+<input id="br-try" type="range" min="0" max="0.5" step="0.01">
+<p class="say" id="br-say" role="status"></p>
+<p class="row"><button type="button" class="button" id="br-peel">Snap it off</button></p>
+<p class="msg">The gap is drawn larger than real life so you can see it.</p>
+</div>
+<div role="tabpanel" id="pan-bt" aria-labelledby="tab-bt">
+<h3>Which type?</h3>
+<div class="pair"><figure><div class="pic" id="bt-full"></div><figcaption><strong>Full brim</strong> The most grip. For tall or thin parts, and plastics that warp.</figcaption></figure>
+<figure><div class="pic" id="bt-ears"></div><figcaption><strong>Ears</strong> Only on corners that lift. The best choice for PETG, with the least cleanup.</figcaption></figure>
+<figure><div class="pic" id="bt-skirt"></div><figcaption><strong>Skirt</strong> Doesn't touch the part. It only gets the filament flowing.</figcaption></figure>
+<figure><div class="pic" id="bt-raft"></div><figcaption><strong>Raft</strong> Rarely needed. For an uneven bed or tiny contact points. It leaves a rough bottom.</figcaption></figure></div>
+</div>
+<div role="tabpanel" id="pan-bp" aria-labelledby="tab-bp">
+<h3>Peel it off</h3>
+<ol class="steps"><li><strong>Let the bed cool completely.</strong> A warm brim stretches instead of snapping.</li><li><strong>Flex the plate</strong> and lift the part off with the brim still on.</li><li><strong>Bend the brim down, away from the part.</strong> With the right gap, it snaps off in long strips.</li><li><strong>Run a deburring tool along the edge</strong> to shave off any lip. Flush cutters work for ears.</li></ol>
+<p><a href="https://raw.githubusercontent.com/amolsp777/3D-Printing-Cheat-Sheet/main/images/05-I2Brims.png">Open the printable page</a> from the cheat sheet, with more pictures.</p>
+</div>
+<div role="tabpanel" id="pan-bf" aria-labelledby="tab-bf">
+<h3>Fix problems</h3>
+<dl class="fixes"><dt>The brim is welded on</dt><dd>Raise the gap by 0.05 mm. For PETG, also raise the nozzle by 0.02 to 0.05 mm for the first layer.</dd><dt>Corners still lift</dt><dd>Lower the gap by 0.05 mm, widen the brim, clean the plate with dish soap, and block drafts.</dd><dt>The brim comes loose while printing</dt><dd>The first layer is too high or the plate isn't clean.</dd><dt>A rough edge is left behind</dt><dd>Use ears instead of a full brim, and finish with a deburring tool.</dd><dt>The gap setting seems to do nothing</dt><dd>Elephant foot compensation also moves the first layer inward. Change one of the two at a time.</dd></dl>
+</div>
+</div>
+<div class="tabs" role="tablist" aria-label="Brims" aria-orientation="vertical"><button type="button" role="tab" id="tab-br" aria-controls="pan-br" data-tab="br">Settings</button><button type="button" role="tab" id="tab-bt" aria-controls="pan-bt" data-tab="bt">Which type?</button><button type="button" role="tab" id="tab-bp" aria-controls="pan-bp" data-tab="bp">Peel it off</button><button type="button" role="tab" id="tab-bf" aria-controls="pan-bf" data-tab="bf">Fix problems</button></div></div>
+</div>
+</section>
 <section id="calibrate" class="tool">
 {%- assign t = site.data.tools | where: "id", "calibrate" | first %}
 <header style="--c:{{ t.color }}"><h2 tabindex="-1">{{ t.name }}</h2><p>{{ t.does }}</p></header>
@@ -478,3 +577,4 @@ Storage 99.9 x2</textarea>
 </section>
 </div>
 </div>
+<script defer src="{{ '/assets/print3d.js' | relative_url }}?v=1"></script>

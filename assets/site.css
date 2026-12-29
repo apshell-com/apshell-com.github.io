@@ -356,6 +356,46 @@ h1 + .tags{margin-top:22px}
 .tabs [aria-selected=true]{border-left-color:var(--c);background:var(--bg);font-weight:650;border-radius:0 7px 7px 0}
 .panes h3{margin:0 0 8px;font-size:1.3rem}
 .panes [role=tabpanel]:not([hidden]){animation:enter .25s ease-out}
+.pic{margin:14px 0;border-radius:10px;background:#0a1019}
+.pic svg{display:block;width:100%;max-height:330px;overflow:hidden}
+.pic text{fill:#fff;font:600 15px Archivo,"Segoe UI",sans-serif}
+.pic .part{fill:#4c86d8}
+.pic .sup{fill:#ff9ec4}
+.pic .iface{fill:#ffd0e2}
+.pic .other{fill:#ffc933}
+.pic .plate{fill:#5b6d84}
+.pic .bed{fill:#26344a}
+.pic .lay{stroke:rgba(1,20,50,.32);stroke-width:1.5;fill:none}
+.pic .mark{fill:none;stroke:#ffe56b;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.pic .guide{fill:none;stroke:#8a9bb3;stroke-width:2;stroke-dasharray:5 6}
+.pic .scar{fill:none;stroke:#ff5a61;stroke-width:4;stroke-linejoin:round;stroke-linecap:round}
+.pic .branch{fill:none;stroke:#ff9ec4;stroke-width:9;stroke-linecap:round}
+.pic .ring{fill:none;stroke:#ff9ec4;stroke-width:4}
+.pic .ear{fill:#ff9ec4}
+.pic.ok .part{fill:#45b978}
+.pic.maybe .part{fill:#e0a326}
+.pic.need .part{fill:#d9565c}
+.pic .off{transform-box:fill-box;transform-origin:0 100%}
+#su-pic.go.clean .off,#su-pic.go.sag .off{animation:peel-sup 2.4s ease-in-out}
+#br-pic.go.clean .off,#br-pic.go.sag .off{animation:peel-r 2.4s ease-in-out}
+#br-pic.go.clean .left,#br-pic.go.sag .left{animation-name:peel-l}
+.pic.go.weld .off{animation:stuck .5s 3}
+@keyframes peel-sup{25%{transform:rotate(3deg)}60%,85%{transform:translate(120px,26px) rotate(16deg);opacity:.9}}
+@keyframes peel-r{25%{transform:translateX(5px)}60%,85%{transform:translate(34px,-46px) rotate(-22deg)}}
+@keyframes peel-l{25%{transform:translateX(-5px)}60%,85%{transform:translate(-34px,-16px) rotate(22deg)}}
+@keyframes stuck{25%{transform:translateX(3px)}75%{transform:translateX(-3px)}}
+.say{margin:10px 0 0;font-weight:650;min-height:3.1em}
+.panes .sub{margin-top:30px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.pair figure{margin:0}
+.pair .pic{margin:0 0 10px}
+.pair strong{display:block;font-size:1.08rem}
+.steps{margin:14px 0 18px;padding-left:1.4em}
+.steps li{margin-bottom:12px;padding-left:6px}
+.steps li::marker{font-weight:700}
+.fixes{margin:14px 0 0}
+.fixes dt{margin-top:16px;font-weight:650;font-size:1.06rem}
+.fixes dd{margin:3px 0 0;color:var(--soft)}
 .note-box{margin-top:18px;padding:14px 16px;border-radius:8px;background:var(--c);color:var(--navy)}
 #pick-q{width:calc(100% - 6px);margin:3px;padding:9px 12px;border:1px solid #7487a0;border-radius:6px;background:var(--bg)}
 #pick-q::placeholder{color:var(--soft);opacity:1}
@@ -543,6 +583,7 @@ fieldset{margin:8px 0 0;padding:0;border:0;min-width:0}
   .feature-text{padding:26px 22px 30px}
   .gear{padding:18px 14px}
   .sidetabs{grid-template-columns:minmax(0,1fr);gap:18px}
+  .pair{grid-template-columns:minmax(0,1fr)}
   .tabs{order:-1;flex-flow:row wrap;gap:6px;border:0}
   .tabs button{margin:0;padding:8px 12px;border:1px solid var(--line);border-radius:6px}
   .tabs [aria-selected=true]{border-color:var(--ink);border-radius:6px}
@@ -569,7 +610,7 @@ fieldset{margin:8px 0 0;padding:0;border:0;min-width:0}
 @media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}
 @media (prefers-reduced-motion:reduce){
   *{transition:none!important}
-  .panes [role=tabpanel],.enter,.pop,.shake,.show .stamp,.show .stamp path,.art-server *{animation:none!important}
+  .pic .off,.panes [role=tabpanel],.enter,.pop,.shake,.show .stamp,.show .stamp path,.art-server *{animation:none!important}
   .cables .pulse{display:none}
   .leds i+i,.unit.ping,.busy .light{animation:none}
 }
