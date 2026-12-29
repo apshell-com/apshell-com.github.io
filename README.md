@@ -38,3 +38,9 @@ source: "https://github.com/amolsp777/PowerShell_Scripts"
 ## The home page
 
 `assets/home.js` holds the shell commands and the on-call game. `assets/quiz.js` holds the quiz questions. `assets/lab.js` holds the network map, pipeline and quiz, and `_includes/lab-games.html` is their markup, shared by the home page and `lab.html`. `assets/print3d.js` holds the support and brim tools. `assets/tools.js` holds the calculators on the Tools page.
+
+## Visitor statistics
+
+GoatCounter counts visits at https://apshell.goatcounter.com. The script tag is in `_layouts/default.html`, and `tally()` in `assets/site.js` counts which tools people open. The 3D Printing Cheat Sheet reports to the same account.
+
+To leave out your own visits, open https://apshell-com.github.io/#toggle-goatcounter once in each browser you use.

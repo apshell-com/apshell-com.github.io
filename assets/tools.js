@@ -95,6 +95,7 @@ function showTool(focus) {
   tools.forEach(t => { t.hidden = t !== now; });
   picks.forEach(a => a.hash === "#" + now.id ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current"));
   pickBox.value = now.id;
+  if (location.hash === "#" + now.id) tally("tool-" + now.id, `Tool: ${now.querySelector("h2").textContent}`);
   if (!$("#pick-q").value.trim()) openOnly(picks.find(a => a.hash === "#" + now.id).closest(".pick-group"));
   if (focus && document.activeElement !== pickBox) now.querySelector("h2").focus({ preventScroll: true });
   if (focus && now.getBoundingClientRect().top < 0) $(".bench").scrollIntoView();

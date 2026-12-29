@@ -122,3 +122,13 @@ if (filters) {
   if (narrow) narrow.addEventListener("input", draw);
   draw();
 }
+
+/* Visitor statistics. Counts each name once per page view. Does nothing if GoatCounter is blocked or not on the page. */
+const counted = new Set();
+function tally(path, title) {
+  const s = document.querySelector("script[data-goatcounter]");
+  if (!s || counted.has(path)) return;
+  counted.add(path);
+  const send = () => window.goatcounter?.count?.({ path, title, event: true });
+  window.goatcounter?.count ? send() : s.addEventListener("load", send, { once: true });
+}
