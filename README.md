@@ -37,4 +37,4 @@ source: "https://github.com/amolsp777/PowerShell_Scripts"
 
 ## The home page
 
-`assets/home.js` holds the shell commands and the on-call game. `assets/lab.js` holds the network map, pipeline and quiz, and `_includes/lab-games.html` is their markup, shared by the home page and `lab.html`. `assets/tools.js` holds the calculators on the Tools page.
+`assets/home.js` holds the shell commands and the on-call game. `assets/quiz.js` holds the quiz questions. `assets/lab.js` holds the network map, pipeline and quiz, and `_includes/lab-games.html` is their markup, shared by the home page and `lab.html`. `assets/tools.js` holds the calculators on the Tools page.

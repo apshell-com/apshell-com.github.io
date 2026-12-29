@@ -118,17 +118,21 @@ async function runPipeline() {
 }
 pipeBtn.addEventListener("click", () => approve ? approve() : runPipeline());
 
-/* ---------- Quiz: the first answer is the right one, and they are shuffled ---------- */
-const QUIZ = [
-  ["Get-Service | Where-Object Status -eq 'Stopped'", ["Lists services that aren't running", "Stops every running service", "Restarts services that failed"], "It only reads and filters. Nothing gets stopped or started."],
-  ["terraform plan", ["Shows what would change", "Applies the changes", "Deletes unused resources"], "A plan changes nothing in your cloud. terraform apply does that."],
-  ["repadmin /replsummary", ["Summarizes AD replication health", "Forces replication everywhere", "Removes a domain controller"], "It's a safe first check when a change isn't showing up at every site."],
-  ["kubectl get pods -A", ["Lists pods in every namespace", "Adds a new pod", "Restarts all pods"], "The -A is short for --all-namespaces."],
-  ["Test-NetConnection web01 -Port 443", ["Checks whether a TCP port answers", "Opens port 443 in the firewall", "Measures download speed"], "It's quicker than installing Telnet to test a port."],
-  ["docker system prune", ["Removes unused containers, networks and images", "Stops all running containers", "Updates Docker"], "It asks first. By default it leaves volumes alone, so your data stays."],
-  ["chmod 640 app.conf", ["Owner edits, group reads, others get nothing", "Everyone can read and run it", "Only root can open it"], "6 is read and write, 4 is read, and 0 is nothing."],
-  ["Get-ChildItem C:\\Logs -Recurse | Remove-Item -WhatIf", ["Shows what would be deleted", "Deletes all the logs", "Zips the log folder"], "-WhatIf is the best habit in PowerShell. Without it, those files are gone."],
-];
+/* ---------- Quiz: questions are in quiz.js. The first answer is the right one, and they are shuffled ---------- */
+const GAME = 8;
+const shuffle = a => a.map(x => [Math.random(), x]).sort((p, q) => p[0] - q[0]).map(p => p[1]);
+let seen = [];
+try { seen = JSON.parse(localStorage.getItem("quiz-seen")) || []; } catch (e) {}
+/* Eight questions that haven't come up lately. When the unseen ones run out, the oldest come back. */
+function deal() {
+  const all = QUIZ.map((_, i) => i), fresh = shuffle(all.filter(i => !seen.includes(QUIZ[i][1])));
+  const old = shuffle(all.filter(i => seen.includes(QUIZ[i][1])).sort((a, b) => seen.indexOf(QUIZ[a][1]) - seen.indexOf(QUIZ[b][1])).slice(0, GAME));
+  const picked = [...fresh, ...old].slice(0, GAME), names2 = picked.map(i => QUIZ[i][1]);
+  seen = [...seen.filter(q => !names2.includes(q)), ...names2].slice(-(QUIZ.length - GAME));
+  try { localStorage.setItem("quiz-seen", JSON.stringify(seen)); } catch (e) {}
+  return shuffle(picked);
+}
+const isCommand = q => q[0] !== "?", qText = q => isCommand(q) ? q : q.slice(1);
 const PASS = 6;
 let order = [], at2 = 0, results = [];
 const dots = $("#quiz-dots"), endBox = $("#quiz-end"), nextBtn = $("#quiz-next"), quizLcd = $("#quiz-lcd");
@@ -156,16 +160,19 @@ function serverArt(ok) {
   return box;
 }
 function drawDots() {
-  dots.replaceChildren(...QUIZ.map((_, i) => el("i", { className: i < results.length ? (results[i] ? "good" : "bad") : i === at2 ? "now" : "" })));
+  dots.replaceChildren(...order.map((_, i) => el("i", { className: i < results.length ? (results[i] ? "good" : "bad") : i === at2 ? "now" : "" })));
 }
 function ask() {
-  const [cmdText, answers] = QUIZ[order[at2]];
+  const [topic, question, answers] = QUIZ[order[at2]];
   $("#quiz-play").hidden = false; endBox.hidden = true;
-  $("#quiz-cmd").textContent = cmdText;
+  $("#quiz").querySelectorAll(".confetti").forEach(x => x.remove());
+  $("#quiz-topic").textContent = isCommand(question) ? `${topic}: what does this do?` : topic;
+  $("#quiz-cmd").textContent = qText(question);
+  $("#quiz-cmd").className = isCommand(question) ? "" : "plain-q";
   $("#quiz-why").replaceChildren(); $("#quiz-why").className = "verdict";
   nextBtn.hidden = true;
   quizLcd.classList.remove("alarm");
-  quizLcd.textContent = `Question ${at2 + 1} of ${QUIZ.length}`;
+  quizLcd.textContent = `Question ${at2 + 1} of ${GAME}`;
   drawDots();
   $("#quiz-a").replaceChildren(...answers.map((t, i) => ({ t, i, r: Math.random() })).sort((a, b) => a.r - b.r).map(({ t, i }) => {
     const b = el("button", { type: "button", textContent: t });
@@ -180,38 +187,38 @@ function answer(b) {
   $("#quiz-a").querySelectorAll("button").forEach(x => { x.disabled = true; if (x.dataset.ok) x.className = "yes"; });
   if (!good) b.className = "no";
   play(b, good ? "pop" : "shake");
-  why.replaceChildren(el("span", { className: "stamp", ariaHidden: "true" }), el("p", {}, el("strong", { textContent: good ? "Correct." : "Not quite." }), " " + QUIZ[order[at2]][2]));
+  why.replaceChildren(el("span", { className: "stamp", ariaHidden: "true" }), el("p", {}, el("strong", { textContent: good ? "Correct." : "Not quite." }), " " + QUIZ[order[at2]][3]));
   why.querySelector(".stamp").innerHTML = `<svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="18"/><path pathLength="1" d="${good ? "M11 21l6 6 12-14" : "M13 13l14 14M27 13 13 27"}"/></svg>`;
   why.className = "verdict show " + (good ? "good" : "bad");
   drawDots();
   play(dots.children[results.length - 1], "pop");
   const right = results.filter(Boolean).length;
   quizLcd.textContent = `${right} right out of ${results.length}`;
-  nextBtn.textContent = results.length === QUIZ.length ? "See your result" : "Next question";
+  nextBtn.textContent = results.length === GAME ? "See your result" : "Next question";
   nextBtn.hidden = false;
   nextBtn.focus({ preventScroll: true });
 }
 function finish() {
   const right = results.filter(Boolean).length, ok = right >= PASS, missed = order.filter((_, i) => !results[i]);
-  const title = right === QUIZ.length ? "Perfect. You're on call now." : ok ? "Passed. Welcome to the team." : right >= 4 ? "So close. The server noticed." : "Outage. Let's call it practice.";
+  const title = right === GAME ? "Perfect. You're on call now." : ok ? "Passed. Welcome to the team." : right >= 4 ? "So close. The server noticed." : "Outage. Let's call it practice.";
   const num2 = el("span", { textContent: calm.matches ? right : 0 });
   endBox.replaceChildren(serverArt(ok), el("div", { className: "end-text" },
-    el("p", { className: "big-score" }, num2, ` of ${QUIZ.length}`), el("h4", { textContent: title }),
-    el("p", { textContent: ok ? (missed.length ? "Here's what you missed:" : "Every answer was right.") : `You need ${PASS} to pass. Look these over and try again:` }),
-    el("ul", {}, ...missed.map(q => el("li", {}, el("code", { textContent: QUIZ[q][0] }), " " + QUIZ[q][1][0] + ".")))));
+    el("p", { className: "big-score" }, num2, ` of ${GAME}`), el("h4", { textContent: title }),
+    el("p", { textContent: ok ? (missed.length ? "Here's what you missed:" : "Every answer was right.") : `You need ${PASS} to pass. Look these over, then try a new set:` }),
+    el("ul", {}, ...missed.map(q => el("li", {}, el(isCommand(QUIZ[q][1]) ? "code" : "b", { textContent: qText(QUIZ[q][1]) }), QUIZ[q][2][0] + ".")))));
   $("#quiz-play").hidden = true; endBox.hidden = false;
   endBox.className = ok ? "win" : "lose";
   quizLcd.textContent = ok ? "Result: passed" : "Result: not passed";
   quizLcd.classList.toggle("alarm", !ok);
-  nextBtn.textContent = ok ? "Play again" : "Try again";
+  nextBtn.textContent = "New questions";
   endBox.focus({ preventScroll: true });
   if (!calm.matches) { let n = 0; const t = setInterval(() => { if (n >= right || !num2.isConnected) return clearInterval(t); num2.textContent = ++n; }, 140); }
-  if (ok) confetti($("#quiz"), right === QUIZ.length ? 90 : 50);
+  if (ok) confetti($("#quiz"), right === GAME ? 90 : 50);
 }
-function startQuiz() { order = QUIZ.map((_, i) => i).sort(() => Math.random() - 0.5); at2 = 0; results = []; ask(); }
+function startQuiz() { order = deal(); at2 = 0; results = []; ask(); }
 nextBtn.addEventListener("click", () => {
   if (!endBox.hidden) startQuiz();
-  else if (results.length === QUIZ.length) return finish();
+  else if (results.length === GAME) return finish();
   else { at2++; ask(); }
   $("#quiz-a button").focus({ preventScroll: true });
 });
@@ -239,7 +246,7 @@ const go = id => $(id).scrollIntoView({ block: "center", behavior: calm.matches 
 Object.assign(commands, {
   "Start-Deploy": { about: "Run the pipeline in the lab", run() { say("Pipeline started. It will need your approval."); go("#pipeline"); runPipeline(); } },
   "Stop-Cable": { about: "Cut a random network cable", run() { say("Snip. Let's see what still works."); go("#network"); $("#net-break").click(); } },
-  "Start-Quiz": { about: "Test yourself on real commands", run() { say("Eight commands. No searching."); go("#quiz"); startQuiz(); } },
+  "Start-Quiz": { about: "Eight random tech questions", run() { say("Eight questions. No searching."); go("#quiz"); if (results.length) startQuiz(); } },
   "Get-Joke": { about: "You asked for it", run() {
     const jokes = ["There are 10 kinds of people: those who read binary and those who don't.", "I'd tell you a UDP joke, but you might not get it.", "Why did the admin leave the party early? He had too many open sessions.", "The cloud is just someone else's rack. This one is mine.", "A backup you haven't restored is only a hope."];
     say(jokes[Math.floor(Math.random() * jokes.length)]);

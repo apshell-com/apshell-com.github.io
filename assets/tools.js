@@ -77,30 +77,25 @@ document.querySelectorAll("[data-copy]").forEach(b => {
 
 /* Navigator: shows one tool at a time, chosen by the address (#cron) */
 const tools = [...document.querySelectorAll(".tool")], picks = [...document.querySelectorAll("#picks a")], pickBox = $("#pick");
-/* Topic groups open and close. The choice is remembered in this browser. */
-const pickGroups = [...document.querySelectorAll(".pick-group")], allBtn = $("#pick-all");
-let opened = [];
-try { opened = JSON.parse(localStorage.getItem("tool-groups")) || []; } catch (e) {}
-const foldOf = g => g.querySelector(".fold");
-function openGroup(g, open, keep = true) {
+/* Topic groups: opening one closes the others */
+const pickGroups = [...document.querySelectorAll(".pick-group")];
+function setGroup(g, open) {
   g.classList.toggle("shut", !open);
   g.querySelector("button").setAttribute("aria-expanded", open);
-  foldOf(g).inert = !open;
-  if (keep) try { localStorage.setItem("tool-groups", JSON.stringify(pickGroups.filter(x => !x.classList.contains("shut")).map(x => foldOf(x).id))); } catch (e) {}
-  allBtn.textContent = pickGroups.some(x => x.classList.contains("shut")) ? "Open all" : "Close all";
+  g.querySelector(".fold").inert = !open;
 }
+const openOnly = g => pickGroups.forEach(x => setGroup(x, x === g));
 pickGroups.forEach(g => {
-  openGroup(g, opened.includes(foldOf(g).id), false);
-  g.querySelector("button").addEventListener("click", () => openGroup(g, g.classList.contains("shut")));
+  setGroup(g, false);
+  g.querySelector("button").addEventListener("click", () => openOnly(g.classList.contains("shut") ? g : null));
 });
-allBtn.addEventListener("click", () => { const open = allBtn.textContent === "Open all"; pickGroups.forEach(g => openGroup(g, open)); });
 requestAnimationFrame(() => requestAnimationFrame(() => $("#picks").classList.add("ready")));
 function showTool(focus) {
   const now = tools.find(t => t.id === location.hash.slice(1)) || tools[0];
   tools.forEach(t => { t.hidden = t !== now; });
   picks.forEach(a => a.hash === "#" + now.id ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current"));
   pickBox.value = now.id;
-  openGroup(picks.find(a => a.hash === "#" + now.id).closest(".pick-group"), true);
+  if (!$("#pick-q").value.trim()) openOnly(picks.find(a => a.hash === "#" + now.id).closest(".pick-group"));
   if (focus && document.activeElement !== pickBox) now.querySelector("h2").focus({ preventScroll: true });
   if (focus && now.getBoundingClientRect().top < 0) $(".bench").scrollIntoView();
 }
@@ -365,12 +360,9 @@ $("#pick-q").addEventListener("input", e => {
     g.hidden = !here; any = any || here;
   });
   $("#pick-none").hidden = any;
-  allBtn.hidden = words.length > 0;
-  // While searching, show every match. Afterwards, go back to the groups that were open.
-  let kept = [];
-  try { kept = JSON.parse(localStorage.getItem("tool-groups")) || []; } catch (e) {}
-  const now = document.querySelector("#picks a[aria-current]")?.closest(".pick-group");
-  pickGroups.forEach(g => openGroup(g, words.length > 0 || g === now || kept.includes(foldOf(g).id), false));
+  // While searching, show every match. Afterwards, go back to the group in use.
+  if (words.length) pickGroups.forEach(g => setGroup(g, true));
+  else openOnly(document.querySelector("#picks a[aria-current]")?.closest(".pick-group"));
 });
 $("#pick-q").addEventListener("keydown", e => {
   const first = document.querySelector(".pick-group:not([hidden]) li:not([hidden]) a");
@@ -659,4 +651,91 @@ on(["p-req", "p-in", "p-outk", "p-ip", "p-op", "p-cp", "p-hit"], () => {
   const input = tin * ((1 - hit) * ip1 + hit * cp) / 1e6, output = tout * op / 1e6, one = input + output;
   $("#p-out").textContent = `About ${m(one * req * 30)} for 30 days`;
   facts($("#p-facts"), [["Each request", m(one)], ["Each day", m(one * req)], ["Input share", one ? `${Math.round(input / one * 100)}%` : "0%"], ["Tokens in 30 days", Math.round((tin + tout) * req * 30).toLocaleString("en-US")]]);
+});
+
+/* Side tabs inside a tool */
+document.querySelectorAll(".sidetabs").forEach(box => {
+  const tabs = [...box.querySelectorAll("[role=tab]")];
+  const show = (t, focus) => {
+    tabs.forEach(x => { const on = x === t; x.setAttribute("aria-selected", on); x.tabIndex = on ? 0 : -1; const p = document.getElementById(x.getAttribute("aria-controls")); if (!p.dataset.shared) p.hidden = !on; else if (on) p.setAttribute("aria-labelledby", x.id); });
+    if (focus) t.focus();
+    box.dispatchEvent(new CustomEvent("tab", { detail: t.dataset.tab }));
+  };
+  tabs.forEach((t, i) => {
+    t.addEventListener("click", () => show(t));
+    t.addEventListener("keydown", e => {
+      const step = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key];
+      if (step) { e.preventDefault(); show(tabs[(i + step + tabs.length) % tabs.length], true); }
+    });
+  });
+  show(tabs[0]);
+});
+
+/* Filament settings. Print values come from the 3D Printing Cheat Sheet. */
+const FIL = {
+  PLA: { nozzle: "190 to 220 °C", bed: "50 to 60 °C", fan: "100%", box: "Not needed", dry: "50 to 55 °C for 4 to 6 hours", z: "0.15 to 0.2 mm", brim: "0.1 to 0.15 mm", dd: "0.4 to 1.0 mm", bow: "3 to 6 mm", soft: "about 55 to 60 °C", tip: "The easiest one to start with. Don't leave it in a hot car." },
+  PETG: { nozzle: "220 to 250 °C", bed: "70 to 85 °C", fan: "30 to 50%", box: "Not needed", dry: "60 to 65 °C for 6 to 8 hours", z: "0.2 to 0.25 mm", brim: "0.15 to 0.25 mm, or use brim ears", dd: "0.4 to 1.0 mm", bow: "3 to 6 mm", soft: "about 75 to 80 °C", tip: "Raise the first layer by 0.02 to 0.05 mm, because it sticks hard. Use a textured plate or glue stick to protect a smooth one." },
+  TPU: { nozzle: "210 to 235 °C", bed: "30 to 60 °C", fan: "50 to 100%", box: "Not needed", dry: "50 to 65 °C for 6 to 8 hours", z: "", brim: "", dd: "0 to 1.0 mm, as little as you can", bow: "Hard to print with a Bowden tube", soft: "varies by brand", tip: "Print slowly, about 20 to 40 mm/s for softer types. Keep it out of a filament changer if the maker says so." },
+  "ABS or ASA": { nozzle: "230 to 260 °C", bed: "90 to 110 °C", fan: "0 to 30%", box: "Needed", dry: "65 to 80 °C for 4 to 8 hours", z: "0.15 to 0.2 mm", brim: "Same as PLA, but use a wide brim", dd: "0.4 to 1.0 mm", bow: "3 to 6 mm", soft: "about 95 to 100 °C", tip: "It gives off fumes, so ventilate the room. Let the part cool slowly to avoid warping. ASA lasts longer in the sun." },
+  Nylon: { nozzle: "250 to 290 °C", bed: "70 to 100 °C with glue stick", fan: "0 to 30%", box: "Needed", dry: "80 to 90 °C for 8 to 12 hours", z: "", brim: "", dd: "0.4 to 1.0 mm", bow: "3 to 6 mm", soft: "about 100 to 150 °C", tip: "It soaks up water within hours, so print from a dry box. Carbon fibre types need a hardened nozzle. Check that your hotend is rated for this heat." },
+  PC: { nozzle: "260 to 300 °C", bed: "100 to 120 °C", fan: "0 to 20%", box: "Needed", dry: "80 °C for 8 hours", z: "", brim: "", dd: "0.4 to 1.0 mm", bow: "3 to 6 mm", soft: "about 110 to 120 °C", tip: "Strong, but it warps. Check that your hotend and bed can reach these temperatures." },
+};
+let fil = "PLA";
+function filament() {
+  const f = FIL[fil], d = +$("#fil-noz").value, direct = $("#fil-ext").value === "dd", n = v => +v.toFixed(2);
+  $("#fil-name").textContent = fil;
+  facts($("#fil-out"), [["Nozzle", f.nozzle], ["Bed", f.bed], ["Part fan", f.fan], ["Enclosure", f.box], ["Layer height", `${n(d * .25)} to ${n(d * .75)} mm, start at ${n(d / 2)}`], ["Line width", `${n(d * 1.05)} to ${n(d * 1.25)} mm`],
+    ["Retraction", direct ? f.dd : f.bow], ["Pressure advance", direct ? "0.02 to 0.1" : "0.3 to 1.0"], ...(f.z ? [["Support Z gap", f.z], ["Brim gap", f.brim]] : []), ["Dry it at", f.dry], ["Softens at", f.soft]]);
+  $("#fil-tip").textContent = f.tip;
+}
+$("#filament .sidetabs").addEventListener("tab", e => { fil = e.detail; filament(); });
+$("#fil-noz").addEventListener("input", filament); $("#fil-ext").addEventListener("input", filament);
+filament();
+
+/* Printer calibration */
+const res = (id, ok, big, rows, bad) => { $(`#${id}-big`).textContent = ok ? big : bad; const f = $(`#${id}-f`); f.hidden = !ok; if (ok) facts(f, rows); };
+const nums = (...ids) => ids.map(num), fine = (...v) => v.every(x => Number.isFinite(x)), r3 = v => +v.toFixed(3), r4 = v => +v.toFixed(4);
+on(["cf-how", "cf-old", "cf-mod", "cf-want", "cf-got"], () => {
+  const [old, mod, want, got] = nums("cf-old", "cf-mod", "cf-want", "cf-got"), block = $("#cf-how").value === "block";
+  $("#cf-block").hidden = !block; $("#cf-wall").hidden = block;
+  const ok = fine(old) && old > 0 && (block ? fine(mod) : fine(want, got) && want > 0 && got > 0), v = block ? old * (100 + mod) / 100 : old * want / got;
+  res("cf", ok, `New flow ratio: ${r3(v)}`, [["Change", `${v >= old ? "+" : ""}${((v / old - 1) * 100).toFixed(1)}%`], ["Does it look right?", v < .9 || v > 1.08 ? "It's unusual, so test and measure again" : "Yes, it's in the normal range"]], "Enter a number in each box");
+});
+on(["ce-old", "ce-ask", "ce-mark", "ce-left", "ce-rot"], () => {
+  const [old, ask, mark, left, rot] = nums("ce-old", "ce-ask", "ce-mark", "ce-left", "ce-rot"), out = mark - left, ok = fine(old, ask, out) && old > 0 && ask > 0 && out > 0;
+  res("ce", ok, ok ? `New steps: ${(old * ask / out).toFixed(2)} per mm` : "", [["Filament that really went in", `${r3(out)} mm of ${ask} mm`], ["Marlin command", `M92 E${(old * ask / out).toFixed(2)}, then M500 to save`], ...(rot > 0 ? [["Klipper rotation_distance", String(r4(rot * out / ask))]] : [])], "Check the numbers. The part left must be shorter than the mark.");
+});
+on(["cv-start", "cv-step", "cv-h", "cv-lh", "cv-lw", "cv-safe"], () => {
+  const [st, step, h, lh, lw, safe] = nums("cv-start", "cv-step", "cv-h", "cv-lh", "cv-lw", "cv-safe"), ok = fine(st, step, h, lh, lw, safe) && step > 0 && h >= 0 && lh > 0 && lw > 0;
+  const max = st + h * step, use = max * (100 - safe) / 100;
+  $("#cv-safe-out").textContent = safe;
+  res("cv", ok, `Set max flow to ${use.toFixed(1)} mm³/s`, [["Where it started to fail", `${max.toFixed(1)} mm³/s`], ["Fastest speed at that setting", `${Math.floor(use / (lh * lw))} mm/s with ${lh} mm layers and ${lw} mm lines`]], "Enter a number in each box");
+});
+on(["cp-start", "cp-step", "cp-h"], () => {
+  const [st, step, h] = nums("cp-start", "cp-step", "cp-h"), ok = fine(st, step, h) && step > 0 && h >= 0, v = r4(st + h * step);
+  res("cp", ok, `Pressure advance: ${v}`, [["Marlin", `M900 K${v}`], ["Klipper", `SET_PRESSURE_ADVANCE ADVANCE=${v}`], ["Slicer", "Save it in the filament profile"]], "Enter a number in each box");
+});
+on(["cs-want", "cs-got", "cs-hole", "cs-hgot"], () => {
+  const [w, g, h, hg] = nums("cs-want", "cs-got", "cs-hole", "cs-hgot"), ok = fine(w, g, h, hg) && w > 0 && g > 0;
+  res("cs", ok, `Scale to ${(w / g * 100).toFixed(2)}%`, [["Outside size is off by", `${r3(g - w)} mm`], ["X-Y hole compensation", `${r3((h - hg) / 2)} mm`], ["Worth fixing?", Math.abs(g - w) <= 0.1 ? "No, within 0.1 mm is normal" : "Yes, but check flow first"]], "Enter a number in each box");
+});
+
+/* Print cost */
+const DENS = { PLA: 1.24, PETG: 1.27, TPU: 1.21, ABS: 1.04, ASA: 1.07, Nylon: 1.14, PC: 1.2 }, AREA = Math.PI * 0.875 ** 2;
+["pl-mat", "pg-mat"].forEach(i => $("#" + i).append(...Object.keys(DENS).map(k => el("option", { textContent: k }))));
+const cash = v => v.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+on(["pc-g", "pc-price", "pc-kg", "pc-h", "pc-w", "pc-kwh", "pc-fail"], () => {
+  const [g, price, kg, h, w, kwh, fail] = nums("pc-g", "pc-price", "pc-kg", "pc-h", "pc-w", "pc-kwh", "pc-fail"), ok = fine(g, price, kg, h, w, kwh, fail) && [g, price, h, w, kwh].every(v => v >= 0) && kg > 0;
+  $("#pc-fail-out").textContent = fail;
+  const m = g * price / kg, p = h * w / 1000 * kwh, x = (m + p) * fail / 100;
+  res("pc", ok, `About ${cash(m + p + x)} for this print`, [["Filament", cash(m)], ["Electricity", cash(p)], ["Allowance for failures", cash(x)], ["Prints like this from one spool", g > 0 ? String(Math.floor(kg / g)) : "Any number"]], "Enter a number in each box");
+});
+on(["pl-mat", "pl-all", "pl-empty", "pl-need"], () => {
+  const [all, empty, need] = nums("pl-all", "pl-empty", "pl-need"), left = all - empty, d = DENS[$("#pl-mat").value], ok = fine(all, empty, need) && left >= 0, metres = left / d / AREA;
+  res("pl", ok, ok ? `${Math.round(left)} g left, about ${Math.round(metres)} m` : "", [["Enough for this print?", need <= left * .97 ? "Yes" : need <= left ? "Only just, so watch it" : `No, you're ${Math.ceil(need - left)} g short`], ["Left afterwards", need <= left ? `${Math.round(left - need)} g` : "None"]], "The full weight must be more than the empty spool");
+});
+on(["pg-mat", "pg-n", "pg-v", "pg-m", "pg-price"], () => {
+  const [n, v, m, price] = nums("pg-n", "pg-v", "pg-m", "pg-price"), ok = fine(n, v, m, price) && [n, v, m, price].every(x => x >= 0), g = n * v * m / 1000 * DENS[$("#pg-mat").value];
+  $("#pg-m-out").textContent = m;
+  res("pg", ok, `About ${g < 10 ? g.toFixed(1) : Math.round(g)} g of waste`, [["Cost of the waste", cash(g * price / 1000)], ["Length", `${(g / DENS[$("#pg-mat").value] / AREA).toFixed(1)} m`], ["Saved by flushing into infill", "Up to all of it, on parts with enough infill"]], "Enter a number in each box");
 });

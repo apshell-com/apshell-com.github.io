@@ -3,7 +3,7 @@ title: Tools
 layout: page
 permalink: /tools.html
 script: /assets/tools.js
-description: "Small tools for admins, DevOps, cloud, Terraform and AI work, all in your browser."
+description: "Small tools for admins, DevOps, cloud, Terraform, AI and 3D printing, all in your browser."
 intro: "Everything here runs in your browser. Nothing you type leaves this page."
 ---
 <div class="bench">
@@ -12,7 +12,6 @@ intro: "Everything here runs in your browser. Nothing you type leaves this page.
   <nav class="pick-big" id="picks" aria-label="Tools">
     <label class="hide" for="pick-q">Find a tool</label>
     <input id="pick-q" type="search" placeholder="Find a tool" autocomplete="off" spellcheck="false">
-    <button type="button" id="pick-all" class="textlink">Open all</button>
     {%- assign gs = site.data.tools | group_by: "group" %}
     {%- for g in gs %}
     <div class="pick-group" style="--c:{{ g.items[0].color }}"><h2><button type="button" class="plug" aria-expanded="true" aria-controls="g-{{ g.name | slugify }}"><span>{{ g.name }}</span><small>{{ g.items | size }}</small><svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></h2>
@@ -349,6 +348,132 @@ Storage 99.9 x2</textarea>
 <p class="row"><button type="button" class="plain" data-sla="99">99%</button><button type="button" class="plain" data-sla="99.9">99.9%</button><button type="button" class="plain" data-sla="99.95">99.95%</button><button type="button" class="plain" data-sla="99.99">99.99%</button><button type="button" class="plain" data-sla="99.999">99.999%</button></p>
 <h3>Downtime allowed</h3>
 <dl class="facts" id="sla-out"></dl>
+</div>
+</section>
+<section id="filament" class="tool">
+{%- assign t = site.data.tools | where: "id", "filament" | first %}
+<header style="--c:{{ t.color }}"><h2 tabindex="-1">{{ t.name }}</h2><p>{{ t.does }}</p></header>
+<div class="tool-body" style="--c:{{ t.color }}">
+<div class="row"><span><label for="fil-ext">Extruder</label><select id="fil-ext"><option value="dd">Direct drive</option><option value="bow">Bowden tube</option></select></span>
+<span><label for="fil-noz">Nozzle size</label><select id="fil-noz"><option value="0.2">0.2 mm</option><option value="0.4" selected>0.4 mm</option><option value="0.6">0.6 mm</option><option value="0.8">0.8 mm</option></select></span></div>
+<div class="sidetabs"><div class="panes"><div role="tabpanel" id="fil-panel" data-shared="1">
+<h3 id="fil-name">PLA</h3>
+<dl class="facts" id="fil-out"></dl>
+<p class="note-box" id="fil-tip"></p>
+</div></div>
+<div class="tabs" role="tablist" aria-label="Filament" aria-orientation="vertical"><button type="button" role="tab" id="tab-fil-pla" aria-controls="fil-panel" data-tab="PLA">PLA</button><button type="button" role="tab" id="tab-fil-petg" aria-controls="fil-panel" data-tab="PETG">PETG</button><button type="button" role="tab" id="tab-fil-tpu" aria-controls="fil-panel" data-tab="TPU">TPU</button><button type="button" role="tab" id="tab-fil-abs-or-asa" aria-controls="fil-panel" data-tab="ABS or ASA">ABS or ASA</button><button type="button" role="tab" id="tab-fil-nylon" aria-controls="fil-panel" data-tab="Nylon">Nylon</button><button type="button" role="tab" id="tab-fil-pc" aria-controls="fil-panel" data-tab="PC">PC</button></div></div>
+<p class="msg">These are starting points. The label on your spool and your slicer's profile come first. <a href="https://amolsp777.github.io/3D-Printing-Cheat-Sheet/">Open the full cheat sheet</a></p>
+</div>
+</section>
+<section id="calibrate" class="tool">
+{%- assign t = site.data.tools | where: "id", "calibrate" | first %}
+<header style="--c:{{ t.color }}"><h2 tabindex="-1">{{ t.name }}</h2><p>{{ t.does }}</p></header>
+<div class="tool-body" style="--c:{{ t.color }}">
+<div class="sidetabs"><div class="panes">
+<div role="tabpanel" id="pan-cf" aria-labelledby="tab-cf">
+<h3>Flow</h3>
+<label for="cf-how">How did you test?</label>
+<select id="cf-how"><option value="block">I picked the smoothest block in the slicer's flow test</option><option value="wall">I measured the wall of a one-wall cube</option></select>
+<div class="row"><span><label for="cf-old">Flow ratio now</label><input id="cf-old" type="number" step="any" value="0.98"></span>
+<span id="cf-block"><label for="cf-mod">Number on the best block</label><input id="cf-mod" type="number" step="any" value="5"></span></div>
+<div class="row" id="cf-wall" hidden><span><label for="cf-want">Wall should be, in mm</label><input id="cf-want" type="number" step="any" value="0.42"></span>
+<span><label for="cf-got">Wall measured, in mm</label><input id="cf-got" type="number" step="any" value="0.44"></span></div>
+<p class="big" id="cf-big" role="status"></p>
+<dl class="facts" id="cf-f"></dl>
+</div>
+<div role="tabpanel" id="pan-ce" aria-labelledby="tab-ce">
+<h3>Extruder steps</h3>
+<p>Heat the nozzle. Mark the filament 120 mm above the extruder, feed 100 mm slowly, then measure what is left up to the mark.</p>
+<div class="row"><span><label for="ce-old">Steps per mm now</label><input id="ce-old" type="number" step="any" value="93"></span>
+<span><label for="ce-ask">Length you asked for, in mm</label><input id="ce-ask" type="number" step="any" value="100"></span></div>
+<div class="row"><span><label for="ce-mark">Mark was at, in mm</label><input id="ce-mark" type="number" step="any" value="120"></span>
+<span><label for="ce-left">Left to the mark, in mm</label><input id="ce-left" type="number" step="any" value="22"></span></div>
+<div class="row"><span><label for="ce-rot">Klipper rotation_distance now, if you use it</label><input id="ce-rot" type="number" step="any" value=""></span></div>
+<p class="big" id="ce-big" role="status"></p>
+<dl class="facts" id="ce-f"></dl>
+<p class="msg">Many newer printers are set at the factory and don't let you change this. Tune flow on those instead.</p>
+</div>
+<div role="tabpanel" id="pan-cv" aria-labelledby="tab-cv">
+<h3>Top speed</h3>
+<p>Print the max flow test, then measure the height where the walls start to break up.</p>
+<div class="row"><span><label for="cv-start">Test started at, in mm³/s</label><input id="cv-start" type="number" step="any" value="5"></span>
+<span><label for="cv-step">Step</label><input id="cv-step" type="number" step="any" value="0.5"></span>
+<span><label for="cv-h">Height where it failed, in mm</label><input id="cv-h" type="number" step="any" value="28"></span></div>
+<div class="row"><span><label for="cv-lh">Layer height, in mm</label><input id="cv-lh" type="number" step="any" value="0.2"></span>
+<span><label for="cv-lw">Line width, in mm</label><input id="cv-lw" type="number" step="any" value="0.42"></span></div>
+<label for="cv-safe">Safety margin: <output id="cv-safe-out" for="cv-safe">10</output>%</label>
+<input id="cv-safe" type="range" min="0" max="30" step="5" value="10">
+<p class="big" id="cv-big" role="status"></p>
+<dl class="facts" id="cv-f"></dl>
+</div>
+<div role="tabpanel" id="pan-cp" aria-labelledby="tab-cp">
+<h3>Pressure advance</h3>
+<p>Print the tower test, then measure the height with the sharpest corners.</p>
+<div class="row"><span><label for="cp-start">Test started at</label><input id="cp-start" type="number" step="any" value="0"></span>
+<span><label for="cp-step">Step for each mm</label><input id="cp-step" type="number" step="any" value="0.002"></span>
+<span><label for="cp-h">Best height, in mm</label><input id="cp-h" type="number" step="any" value="18"></span></div>
+<p class="big" id="cp-big" role="status"></p>
+<dl class="facts" id="cp-f"></dl>
+<p class="msg">A step of 0.002 suits direct drive. For a Bowden tube, use 0.02.</p>
+</div>
+<div role="tabpanel" id="pan-cs" aria-labelledby="tab-cs">
+<h3>Part size</h3>
+<p>Print a cube with a hole in it and measure both with calipers once it's cool.</p>
+<div class="row"><span><label for="cs-want">Cube should be, in mm</label><input id="cs-want" type="number" step="any" value="20"></span>
+<span><label for="cs-got">Cube measured, in mm</label><input id="cs-got" type="number" step="any" value="19.86"></span></div>
+<div class="row"><span><label for="cs-hole">Hole should be, in mm</label><input id="cs-hole" type="number" step="any" value="10"></span>
+<span><label for="cs-hgot">Hole measured, in mm</label><input id="cs-hgot" type="number" step="any" value="9.8"></span></div>
+<p class="big" id="cs-big" role="status"></p>
+<dl class="facts" id="cs-f"></dl>
+</div>
+</div>
+<div class="tabs" role="tablist" aria-label="Calibration" aria-orientation="vertical"><button type="button" role="tab" id="tab-cf" aria-controls="pan-cf" data-tab="cf">Flow</button><button type="button" role="tab" id="tab-ce" aria-controls="pan-ce" data-tab="ce">Extruder steps</button><button type="button" role="tab" id="tab-cv" aria-controls="pan-cv" data-tab="cv">Top speed</button><button type="button" role="tab" id="tab-cp" aria-controls="pan-cp" data-tab="cp">Pressure advance</button><button type="button" role="tab" id="tab-cs" aria-controls="pan-cs" data-tab="cs">Part size</button></div></div>
+</div>
+</section>
+<section id="printcost" class="tool">
+{%- assign t = site.data.tools | where: "id", "printcost" | first %}
+<header style="--c:{{ t.color }}"><h2 tabindex="-1">{{ t.name }}</h2><p>{{ t.does }}</p></header>
+<div class="tool-body" style="--c:{{ t.color }}">
+<div class="sidetabs"><div class="panes">
+<div role="tabpanel" id="pan-pc" aria-labelledby="tab-pc">
+<h3>Print cost</h3>
+<div class="row"><span><label for="pc-g">Filament used, in g</label><input id="pc-g" type="number" step="any" value="85"></span>
+<span><label for="pc-price">Price of a spool</label><input id="pc-price" type="number" step="any" value="20"></span>
+<span><label for="pc-kg">Filament on a new spool, in g</label><input id="pc-kg" type="number" step="any" value="1000"></span></div>
+<div class="row"><span><label for="pc-h">Print time, in hours</label><input id="pc-h" type="number" step="any" value="4.5"></span>
+<span><label for="pc-w">Average power, in watts</label><input id="pc-w" type="number" step="any" value="120"></span>
+<span><label for="pc-kwh">Electricity price per kWh</label><input id="pc-kwh" type="number" step="any" value="0.15"></span></div>
+<label for="pc-fail">Extra for failed prints: <output id="pc-fail-out" for="pc-fail">10</output>%</label>
+<input id="pc-fail" type="range" min="0" max="50" step="5" value="10">
+<p class="big" id="pc-big" role="status"></p>
+<dl class="facts" id="pc-f"></dl>
+</div>
+<div role="tabpanel" id="pan-pl" aria-labelledby="tab-pl">
+<h3>Filament left</h3>
+<p>Weigh the spool on a kitchen scale.</p>
+<div class="row"><span><label for="pl-mat">Material</label><select id="pl-mat"></select></span>
+<span><label for="pl-all">Spool and filament, in g</label><input id="pl-all" type="number" step="any" value="465"></span></div>
+<div class="row"><span><label for="pl-empty">Empty spool, in g</label><input id="pl-empty" type="number" step="any" value="200"></span>
+<span><label for="pl-need">Next print needs, in g</label><input id="pl-need" type="number" step="any" value="180"></span></div>
+<p class="big" id="pl-big" role="status"></p>
+<dl class="facts" id="pl-f"></dl>
+<p class="msg">Empty spools weigh about 130 to 250 g. Weigh one of yours when it runs out, and write it down.</p>
+</div>
+<div role="tabpanel" id="pan-pg" aria-labelledby="tab-pg">
+<h3>Colour changes</h3>
+<p>How much filament a multi-colour print throws away.</p>
+<div class="row"><span><label for="pg-mat">Material</label><select id="pg-mat"></select></span>
+<span><label for="pg-n">Number of colour changes</label><input id="pg-n" type="number" step="any" value="120"></span></div>
+<div class="row"><span><label for="pg-v">Flush volume each time, in mm³</label><input id="pg-v" type="number" step="any" value="280"></span>
+<span><label for="pg-price">Price for 1 kg</label><input id="pg-price" type="number" step="any" value="20"></span></div>
+<label for="pg-m">Flush multiplier: <output id="pg-m-out" for="pg-m">1</output></label>
+<input id="pg-m" type="range" min="0.3" max="1.5" step="0.1" value="1">
+<p class="big" id="pg-big" role="status"></p>
+<dl class="facts" id="pg-f"></dl>
+<p class="msg">Your slicer shows the number of changes after slicing. This leaves out the prime tower.</p>
+</div>
+</div>
+<div class="tabs" role="tablist" aria-label="Cost and filament" aria-orientation="vertical"><button type="button" role="tab" id="tab-pc" aria-controls="pan-pc" data-tab="pc">Print cost</button><button type="button" role="tab" id="tab-pl" aria-controls="pan-pl" data-tab="pl">Filament left</button><button type="button" role="tab" id="tab-pg" aria-controls="pan-pg" data-tab="pg">Colour changes</button></div></div>
 </div>
 </section>
 </div>

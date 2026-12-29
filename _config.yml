@@ -5,6 +5,8 @@ baseurl: ""
 timezone: America/Chicago
 lang: en
 
+logo: /assets/img/logo.png
+
 author:
   name: Amol Patil
 github_owner: amolsp777
@@ -23,5 +25,4 @@ defaults:
   - scope: { path: "" }
     values: { image: /assets/img/social.png }
 
-# The last four are left over from the first version of the site and can be deleted.
-exclude: [README.md, data.js, site.js, site.css, logo.png]
+exclude: [README.md]

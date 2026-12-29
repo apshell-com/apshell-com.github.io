@@ -12,9 +12,10 @@
         <div class="ups"><p class="lcd" id="pipe-lcd" role="status">Ready to deploy</p><button type="button" class="red" id="pipe-go">Run pipeline</button></div>
       </section>
       <section class="gear" id="quiz" data-game aria-labelledby="quiz-h">
-        <h3 id="quiz-h">What does this command do?</h3>
+        <h3 id="quiz-h">Tech quiz</h3>
         <div class="score" id="quiz-dots" aria-hidden="true"></div>
         <div id="quiz-play">
+          <p class="topic" id="quiz-topic"></p>
           <pre id="quiz-cmd"></pre>
           <div class="answers" id="quiz-a"></div>
           <div class="verdict" id="quiz-why" role="status"></div>
@@ -23,4 +24,5 @@
         <div class="ups"><p class="lcd" id="quiz-lcd">Question 1 of 8</p><button type="button" class="ghost" id="quiz-next" hidden>Next question</button></div>
       </section>
     </div>
-<script defer src="{{ '/assets/lab.js' | relative_url }}?v=2"></script>
+<script defer src="{{ '/assets/quiz.js' | relative_url }}?v=1"></script>
+<script defer src="{{ '/assets/lab.js' | relative_url }}?v=4"></script>

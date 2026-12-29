@@ -30,8 +30,8 @@ kbd{font:600 .78rem/1 var(--mono);padding:3px 6px;border:1px solid currentColor;
 .top :focus-visible,.hero :focus-visible{outline-color:var(--cmd)}
 .top .wrap{display:flex;align-items:center;gap:10px 30px;min-height:68px}
 .brand{display:flex;align-items:center;gap:12px;color:#fff;font-weight:800;font-stretch:120%;font-size:1.2rem;text-decoration:none;white-space:nowrap}
-.brand span{display:grid;place-items:center;width:62px;height:42px;border-radius:8px;background:#fff}
 .brand img{display:block}
+.foot img{display:block;margin-bottom:12px}
 #nav{display:flex;gap:4px}
 #nav a{padding:8px 12px;border-radius:6px;color:#d5e1f0;text-decoration:none;font-weight:550}
 #nav .home{display:flex;align-items:center;gap:10px}
@@ -183,6 +183,10 @@ kbd{font:600 .78rem/1 var(--mono);padding:3px 6px;border:1px solid currentColor;
 .failed .light{background:#ff5a61}
 .failed{box-shadow:inset 5px 0 #ff5a61}
 #quiz-cmd{margin:16px 0 14px;padding:14px 16px;border-radius:6px;background:#001533;color:var(--cmd);font:400 .96rem/1.55 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere;min-height:4.6em}
+.topic{margin-top:14px;color:#b4c4d9}
+#quiz-play #quiz-cmd{margin-top:8px}
+#quiz-play .plain-q{color:#fff;font:600 1.08rem/1.45 Archivo,"Segoe UI",sans-serif}
+.end-text b{display:block;color:#fff;font-weight:600}
 .answers{display:grid;gap:8px}
 .answers button{padding:10px 14px;border:1px solid #4b617f;border-radius:5px;background:#1d2a3d;color:#fff;text-align:left;line-height:1.35}
 .answers button:not(:disabled):hover{background:#2a3c56}
@@ -345,7 +349,14 @@ h1 + .tags{margin-top:22px}
 .shut h2 svg{transform:rotate(-90deg)}
 .ready .fold{transition:grid-template-rows .28s ease,visibility .28s}
 .ready h2 svg{transition:transform .28s ease}
-.textlink{display:block;margin:8px 3px 6px auto;padding:2px 4px;border:0;background:none;color:var(--link);font-size:.94rem;text-decoration:underline;text-underline-offset:.2em}
+.sidetabs{display:grid;grid-template-columns:minmax(0,1fr) 168px;gap:28px;align-items:start;margin-top:18px}
+.tabs{display:flex;flex-direction:column;border-left:3px solid var(--line)}
+.tabs button{padding:11px 14px;margin-left:-3px;border:0;border-left:3px solid transparent;background:none;text-align:left;line-height:1.3}
+.tabs button:hover{background:var(--bg)}
+.tabs [aria-selected=true]{border-left-color:var(--c);background:var(--bg);font-weight:650;border-radius:0 7px 7px 0}
+.panes h3{margin:0 0 8px;font-size:1.3rem}
+.panes [role=tabpanel]:not([hidden]){animation:enter .25s ease-out}
+.note-box{margin-top:18px;padding:14px 16px;border-radius:8px;background:var(--c);color:var(--navy)}
 #pick-q{width:calc(100% - 6px);margin:3px;padding:9px 12px;border:1px solid #7487a0;border-radius:6px;background:var(--bg)}
 #pick-q::placeholder{color:var(--soft);opacity:1}
 .pick-big a{display:block;margin:2px 0 2px 6px;padding:7px 12px;border-radius:6px;color:var(--ink);text-decoration:none;line-height:1.35}
@@ -517,7 +528,7 @@ fieldset{margin:8px 0 0;padding:0;border:0;min-width:0}
 @media (max-width:640px){
   .wrap{padding-inline:18px}
   .top .wrap{gap:10px}
-  .brand{gap:0;font-size:0}
+  .brand span{display:none}
   .acts button{padding:8px 11px}
   .grid,.toolband ul,.foot .wrap{grid-template-columns:minmax(0,1fr)}
   .tiles,.about{grid-template-columns:minmax(0,1fr)}
@@ -531,6 +542,10 @@ fieldset{margin:8px 0 0;padding:0;border:0;min-width:0}
   .toolband ul{margin-top:12px}
   .feature-text{padding:26px 22px 30px}
   .gear{padding:18px 14px}
+  .sidetabs{grid-template-columns:minmax(0,1fr);gap:18px}
+  .tabs{order:-1;flex-flow:row wrap;gap:6px;border:0}
+  .tabs button{margin:0;padding:8px 12px;border:1px solid var(--line);border-radius:6px}
+  .tabs [aria-selected=true]{border-color:var(--ink);border-radius:6px}
   #quiz-end{grid-template-columns:minmax(0,1fr)}
   .art-server{max-width:190px}
   #narrow{flex-basis:100%}
@@ -554,7 +569,10 @@ fieldset{margin:8px 0 0;padding:0;border:0;min-width:0}
 @media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}
 @media (prefers-reduced-motion:reduce){
   *{transition:none!important}
-  .enter,.pop,.shake,.show .stamp,.show .stamp path,.art-server *{animation:none!important}
+  .panes [role=tabpanel],.enter,.pop,.shake,.show .stamp,.show .stamp path,.art-server *{animation:none!important}
   .cables .pulse{display:none}
   .leds i+i,.unit.ping,.busy .light{animation:none}
+}
+@media (max-width:350px){
+  .brand img{width:56px;height:auto}
 }
