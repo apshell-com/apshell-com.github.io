@@ -1,0 +1,28 @@
+<section class="lab" id="lab">
+  <div class="wrap">
+    <h2>Break things safely</h2>
+    <p>A small lab to play with. None of it is real, so go ahead.</p>
+    <div class="lab-grid">
+      <section class="gear net" id="network" aria-labelledby="net-h">
+        <h3 id="net-h">Cut a cable</h3>
+        <p>Click any cable to cut it, and watch the traffic find another way. One server has a weak spot.</p>
+        <svg id="map" viewBox="0 0 460 486" role="group" aria-label="Network map"></svg>
+        <p class="tip" id="net-tip" role="status"></p>
+        <div class="ups"><p class="lcd" id="net-lcd" role="status">4 of 4 servers online</p><button type="button" class="red" id="net-break">Cut one for me</button><button type="button" class="ghost" id="net-fix">Repair all</button></div>
+      </section>
+      <section class="gear" id="pipeline" aria-labelledby="pipe-h">
+        <h3 id="pipe-h">Ship a change</h3>
+        <ol class="stages" id="stages"></ol>
+        <div class="ups"><p class="lcd" id="pipe-lcd" role="status">Ready to deploy</p><button type="button" class="red" id="pipe-go">Run pipeline</button></div>
+      </section>
+      <section class="gear" id="quiz" aria-labelledby="quiz-h">
+        <h3 id="quiz-h">What does this command do?</h3>
+        <pre id="quiz-cmd"></pre>
+        <div class="answers" id="quiz-a"></div>
+        <p class="tip" id="quiz-why" role="status"></p>
+        <div class="ups"><p class="lcd" id="quiz-lcd">Question 1 of 8</p><button type="button" class="ghost" id="quiz-next" hidden>Next question</button></div>
+      </section>
+    </div>
+  </div>
+</section>
+<script defer src="{{ '/assets/lab.js' | relative_url }}?v=1"></script>

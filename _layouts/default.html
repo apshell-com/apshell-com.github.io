@@ -13,7 +13,7 @@ document.documentElement.dataset.theme=t||(matchMedia("(prefers-color-scheme: li
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..850&family=Cascadia+Code:wght@400;600&display=swap">
-<link rel="stylesheet" href="{{ '/assets/site.css' | relative_url }}?v=6">
+<link rel="stylesheet" href="{{ '/assets/site.css' | relative_url }}?v=8">
 </head>
 <body data-base="{{ site.baseurl }}">
 <a class="skip" href="#main">Skip to content</a>
@@ -21,6 +21,7 @@ document.documentElement.dataset.theme=t||(matchMedia("(prefers-color-scheme: li
   <div class="wrap">
     <a class="brand" href="{{ '/' | relative_url }}"><span><img src="{{ '/assets/img/mark.png' | relative_url }}" alt="" width="47" height="30"></span>{{ site.title }}</a>
     <nav id="nav" aria-label="Main">
+      <a class="home" href="{{ '/' | relative_url }}" aria-label="Home" title="Home"{% if page.url == '/' %} aria-current="page"{% endif %}><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5M5.5 9.8V20h4.8v-5.6h3.4V20h4.8V9.8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Home</span></a>
       {%- for l in site.data.menu %}
       <a href="{{ l.url | relative_url }}"{% if page.url == l.url or page.layout == 'post' and l.name == 'Posts' %} aria-current="page"{% endif %}>{{ l.name }}</a>
       {%- endfor %}
@@ -56,9 +57,9 @@ document.documentElement.dataset.theme=t||(matchMedia("(prefers-color-scheme: li
   <div id="found"></div>
   <p class="keys"><span><kbd>↑</kbd> <kbd>↓</kbd> Move</span><span><kbd>Enter</kbd> Open</span><span><kbd>Esc</kbd> Close</span></p>
 </dialog>
-<script src="{{ '/assets/site.js' | relative_url }}?v=6"></script>
+<script src="{{ '/assets/site.js' | relative_url }}?v=8"></script>
 {%- if page.script %}
-<script src="{{ page.script | relative_url }}?v=6"></script>
+<script src="{{ page.script | relative_url }}?v=8"></script>
 {%- endif %}
 </body>
 </html>
