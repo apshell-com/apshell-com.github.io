@@ -26,3 +26,7 @@ defaults:
     values: { image: /assets/img/social.png }
 
 exclude: [README.md]
+
+# Proves to Google Search Console who owns the site. Keep it.
+webmaster_verifications:
+  google: MYqdQOX0vChR9-ej_k9KOhgrduLcJiloB4oZas4Yh5w
