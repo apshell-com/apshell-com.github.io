@@ -46,6 +46,20 @@ script: /assets/home.js
     </span>
   </a>
 </section>
+{%- for p in site.data.projects %}{% if p.home %}
+{%- capture code %}{% include codeurl.html item=p %}{% endcapture %}
+<section class="wrap spot">
+  <a class="feature app" href="{{ code | strip }}">
+    <span class="feature-text">
+      <span class="meta">New project</span>
+      <strong>{{ p.name }}</strong>
+      <span class="sum">{{ p.home }}</span>
+      <span class="button">Get it on GitHub</span>
+    </span>
+    <img src="{{ p.shot | relative_url }}" width="1424" height="837" alt="{{ p.name }} on screen" loading="lazy">
+  </a>
+</section>
+{%- endif %}{% endfor %}
 <section class="wrap latest">
   <div class="latest-head">
     <h2>More posts</h2>

@@ -1,4 +1,5 @@
 # The Projects page. Add site: with a full address when a project has its own web page.
+# To show a project on the home page, add home: with a short description and shot: with a 16:9 or similar screenshot.
 - name: "PowerShell_Scripts"
   group: "Automation"
   does: "The main collection: admin scripts for VMware, Active Directory, Windows, Azure, SQL and Dell."
@@ -7,6 +8,8 @@
   group: "Automation"
   does: "Windows Update scan and install, version 2. A desktop app for this PC or remote servers, with WSUS support and no surprise reboots."
   repo: "Windows-Update-Scan-Install-V2"
+  home: "Scan a PC or your remote servers for missing Windows updates, then install only the ones you pick. It never restarts a computer for you."
+  shot: /assets/img/patch-console.webp
 - name: "Get-Datastore-Utilization"
   group: "Automation"
   does: "VMware datastore utilization and summary report, version 2."

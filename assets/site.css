@@ -119,6 +119,9 @@ kbd{font:600 .78rem/1 var(--mono);padding:3px 6px;border:1px solid currentColor;
 .feature strong{font-size:clamp(1.6rem,3vw,2.4rem);font-weight:800;font-stretch:118%;letter-spacing:-.02em;line-height:1.12;text-wrap:balance}
 .feature .sum{color:var(--soft);font-size:1.1rem}
 .feature:hover strong,.card:hover strong{text-decoration:underline;text-decoration-thickness:.07em;text-underline-offset:.14em}
+.spot{padding-top:28px}
+.app{grid-template-columns:1fr 1.25fr;align-items:center}
+.app img{display:block;width:100%;height:auto;padding:28px 28px 28px 0}
 
 /* Post grid */
 .latest{padding-block:72px}
@@ -543,6 +546,7 @@ fieldset{margin:8px 0 0;padding:0;border:0;min-width:0}
   .grid{grid-template-columns:1fr 1fr}
   .feature{grid-template-columns:1fr}
   .feature .art{min-height:0;aspect-ratio:2}
+  .app img{padding:0 24px 24px}
   .post-wrap{grid-template-columns:minmax(0,1fr)}
   .lab-grid{grid-template-columns:minmax(0,1fr)}
   .bench{grid-template-columns:minmax(0,1fr);gap:24px}
