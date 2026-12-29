@@ -77,11 +77,30 @@ document.querySelectorAll("[data-copy]").forEach(b => {
 
 /* Navigator: shows one tool at a time, chosen by the address (#cron) */
 const tools = [...document.querySelectorAll(".tool")], picks = [...document.querySelectorAll("#picks a")], pickBox = $("#pick");
+/* Topic groups open and close. The choice is remembered in this browser. */
+const pickGroups = [...document.querySelectorAll(".pick-group")], allBtn = $("#pick-all");
+let opened = [];
+try { opened = JSON.parse(localStorage.getItem("tool-groups")) || []; } catch (e) {}
+const foldOf = g => g.querySelector(".fold");
+function openGroup(g, open, keep = true) {
+  g.classList.toggle("shut", !open);
+  g.querySelector("button").setAttribute("aria-expanded", open);
+  foldOf(g).inert = !open;
+  if (keep) try { localStorage.setItem("tool-groups", JSON.stringify(pickGroups.filter(x => !x.classList.contains("shut")).map(x => foldOf(x).id))); } catch (e) {}
+  allBtn.textContent = pickGroups.some(x => x.classList.contains("shut")) ? "Open all" : "Close all";
+}
+pickGroups.forEach(g => {
+  openGroup(g, opened.includes(foldOf(g).id), false);
+  g.querySelector("button").addEventListener("click", () => openGroup(g, g.classList.contains("shut")));
+});
+allBtn.addEventListener("click", () => { const open = allBtn.textContent === "Open all"; pickGroups.forEach(g => openGroup(g, open)); });
+requestAnimationFrame(() => requestAnimationFrame(() => $("#picks").classList.add("ready")));
 function showTool(focus) {
   const now = tools.find(t => t.id === location.hash.slice(1)) || tools[0];
   tools.forEach(t => { t.hidden = t !== now; });
   picks.forEach(a => a.hash === "#" + now.id ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current"));
   pickBox.value = now.id;
+  openGroup(picks.find(a => a.hash === "#" + now.id).closest(".pick-group"), true);
   if (focus && document.activeElement !== pickBox) now.querySelector("h2").focus({ preventScroll: true });
   if (focus && now.getBoundingClientRect().top < 0) $(".bench").scrollIntoView();
 }
@@ -346,6 +365,12 @@ $("#pick-q").addEventListener("input", e => {
     g.hidden = !here; any = any || here;
   });
   $("#pick-none").hidden = any;
+  allBtn.hidden = words.length > 0;
+  // While searching, show every match. Afterwards, go back to the groups that were open.
+  let kept = [];
+  try { kept = JSON.parse(localStorage.getItem("tool-groups")) || []; } catch (e) {}
+  const now = document.querySelector("#picks a[aria-current]")?.closest(".pick-group");
+  pickGroups.forEach(g => openGroup(g, words.length > 0 || g === now || kept.includes(foldOf(g).id), false));
 });
 $("#pick-q").addEventListener("keydown", e => {
   const first = document.querySelector(".pick-group:not([hidden]) li:not([hidden]) a");

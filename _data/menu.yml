@@ -2,4 +2,5 @@
 - { name: Scripts, url: /scripts.html }
 - { name: Projects, url: /projects.html }
 - { name: Tools, url: /tools.html }
+- { name: Lab, url: /lab.html }
 - { name: About, url: /about.html }

@@ -10,6 +10,7 @@ sitemap: false
 {%- capture u -%}/tools.html#{{ t.id }}{%- endcapture -%}
 {"t":{{ t.name | jsonify }},"d":{{ t.does | jsonify }},"k":{{ t.words | append: " tool " | append: t.group | jsonify }},"u":{{ u | relative_url | jsonify }},"y":"Tool"},
 {%- endfor -%}
+{"t":"Lab","d":"Cut network cables, run a pipeline and take the command quiz.","k":"game play network pipeline quiz fun","u":{{ '/lab.html' | relative_url | jsonify }},"y":"Page"},
 {%- for i in site.data.scripts -%}
 {%- capture u -%}{% include codeurl.html item=i %}{%- endcapture -%}
 {"t":{{ i.name | jsonify }},"d":{{ i.does | jsonify }},"k":{{ i.group | jsonify }},"u":{{ u | strip | jsonify }},"y":"Script"},

@@ -12,10 +12,11 @@ intro: "Everything here runs in your browser. Nothing you type leaves this page.
   <nav class="pick-big" id="picks" aria-label="Tools">
     <label class="hide" for="pick-q">Find a tool</label>
     <input id="pick-q" type="search" placeholder="Find a tool" autocomplete="off" spellcheck="false">
+    <button type="button" id="pick-all" class="textlink">Open all</button>
     {%- assign gs = site.data.tools | group_by: "group" %}
     {%- for g in gs %}
-    <div class="pick-group"><h2 class="plug" style="--c:{{ g.items[0].color }}">{{ g.name }}</h2>
-    <ul>{% for t in g.items %}<li data-text="{{ t.name }} {{ t.words }} {{ t.group }}"><a href="#{{ t.id }}">{{ t.name }}</a></li>{% endfor %}</ul></div>
+    <div class="pick-group" style="--c:{{ g.items[0].color }}"><h2><button type="button" class="plug" aria-expanded="true" aria-controls="g-{{ g.name | slugify }}"><span>{{ g.name }}</span><small>{{ g.items | size }}</small><svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></h2>
+    <div class="fold" id="g-{{ g.name | slugify }}"><ul>{% for t in g.items %}<li data-text="{{ t.name }} {{ t.words }} {{ t.group }}"><a href="#{{ t.id }}">{{ t.name }}</a></li>{% endfor %}</ul></div></div>
     {%- endfor %}
     <p id="pick-none" class="msg" hidden>No tool matches.</p>
   </nav>

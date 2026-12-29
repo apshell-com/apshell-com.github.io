@@ -5,6 +5,8 @@ function el(tag, props = {}, ...kids) {
   e.append(...kids);
   return e;
 }
+const calm = matchMedia("(prefers-reduced-motion: reduce)");
+const wait = ms => new Promise(r => setTimeout(r, ms));
 const norm = s => s.toLowerCase().replace(/[-_]/g, " ");
 
 /* Light and dark */

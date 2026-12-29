@@ -13,7 +13,7 @@ document.documentElement.dataset.theme=t||(matchMedia("(prefers-color-scheme: li
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..850&family=Cascadia+Code:wght@400;600&display=swap">
-<link rel="stylesheet" href="{{ '/assets/site.css' | relative_url }}?v=8">
+<link rel="stylesheet" href="{{ '/assets/site.css' | relative_url }}?v=9">
 </head>
 <body data-base="{{ site.baseurl }}">
 <a class="skip" href="#main">Skip to content</a>
@@ -57,9 +57,9 @@ document.documentElement.dataset.theme=t||(matchMedia("(prefers-color-scheme: li
   <div id="found"></div>
   <p class="keys"><span><kbd>↑</kbd> <kbd>↓</kbd> Move</span><span><kbd>Enter</kbd> Open</span><span><kbd>Esc</kbd> Close</span></p>
 </dialog>
-<script src="{{ '/assets/site.js' | relative_url }}?v=8"></script>
+<script src="{{ '/assets/site.js' | relative_url }}?v=9"></script>
 {%- if page.script %}
-<script src="{{ page.script | relative_url }}?v=8"></script>
+<script src="{{ page.script | relative_url }}?v=9"></script>
 {%- endif %}
 </body>
 </html>

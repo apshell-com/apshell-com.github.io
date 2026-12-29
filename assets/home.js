@@ -1,7 +1,5 @@
 /* The home page: rack cables, the AP Shell prompt, the on-call game and post filters. */
 const rack = $("#rack"), units = [...document.querySelectorAll(".unit")], lcd = $("#lcd");
-const calm = matchMedia("(prefers-reduced-motion: reduce)");
-const wait = ms => new Promise(r => setTimeout(r, ms));
 
 /* Cables run from the patch panel, down the side, into each server. */
 function drawCables() {
