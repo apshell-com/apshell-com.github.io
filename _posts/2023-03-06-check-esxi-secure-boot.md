@@ -5,7 +5,7 @@ date: 2023-03-06 09:00:00 -0600
 categories: [VMware]
 tags: [vmware, powercli, security]
 source: "https://github.com/amolsp777/VMWare_scripts/tree/HEAD/Check%20ESXi%20Secure%20boot"
-art: shield
+art: vm-secure
 ---
 
 Connect to your vCenter server, then run this to see how each ESXi host is set up.

@@ -1,5 +1,5 @@
 # The color and drawing for each group on the Scripts and Projects pages.
-- { name: VMware, color: "#6fdc8c", art: extend }
+- { name: VMware, color: "#6fdc8c", art: vm-host }
 - { name: Active Directory, color: "#ffc933", art: sync }
 - { name: Windows Server, color: "#5b9dff", art: pulse }
 - { name: Azure, color: "#4cc9f0", art: backup }

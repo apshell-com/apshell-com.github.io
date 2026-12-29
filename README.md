@@ -20,7 +20,7 @@ source: "https://github.com/amolsp777/PowerShell_Scripts"
 ---
 ```
 
-- `art` is the cover drawing. Choose one: backup, blocks, calendar, containers, disks, extend, groups, key, pipeline, printer, prompt, pulse, servers, shield, sort or sync.
+- `art` is the cover drawing. Choose one: backup, blocks, calendar, containers, disks, extend, groups, key, pipeline, printer, prompt, pulse, servers, shield, sort, sync, vm-disk, vm-host or vm-secure.
 - `source` adds a button to the end of the post. Leave the line out if you don't need it.
 - A post with a future date stays hidden until the site is next built after that date.
 
