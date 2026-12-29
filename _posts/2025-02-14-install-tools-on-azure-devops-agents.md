@@ -4,14 +4,8 @@ description: "No SSH access to the agent? Let a pipeline install the packages fo
 date: 2025-02-14 09:00:00 -0600
 categories: [Azure]
 tags: [azure devops, ci/cd, linux]
-cover: |
-  steps:
-  - task: Bash@3
-    displayName: Install tools
-    inputs:
-      script: |
-        sudo apt-get install -y zip
 source: "https://github.com/amolsp777/AzureDevOps_What-you-need/tree/HEAD/Execute%20Command%20on%20Self%20Pool%20"
+art: pipeline
 ---
 
 Self-hosted agents often miss a package that your pipeline needs. If you can't connect to the machine over SSH, you can install the package from a pipeline instead.

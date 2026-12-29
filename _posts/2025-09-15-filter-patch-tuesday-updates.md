@@ -4,14 +4,8 @@ description: "Pull the monthly Microsoft updates, drop the products you don't ha
 date: 2025-09-15 09:00:00 -0600
 categories: [Windows Server]
 tags: [windows, powershell, patching]
-cover: |
-  $excludeProducts = @(
-    "Windows Server 2008*",
-    "Office 2013",
-    "Azure*",
-    "Xbox Gaming Services*"
-  )
 source: "https://github.com/amolsp777/PowerShell_Scripts/tree/HEAD/Windows-Related/MS_PatchTusday_review"
+art: calendar
 ---
 
 The monthly Microsoft update list covers far more products than most of us run. This script gets the list, removes the products you name, and opens the rest in a searchable table.

@@ -4,14 +4,8 @@ description: "Bring new disks online as NTFS drives with a log of every step. Re
 date: 2025-06-27 09:00:00 -0600
 categories: [Windows Server]
 tags: [windows, powershell, storage]
-cover: |
-  PS C:\> Get-Disk
-  
-  Number  Status    Style
-  0       Online    GPT
-  1       Offline   RAW
-  2       Offline   RAW
 source: "https://github.com/amolsp777/PowerShell_Scripts/tree/HEAD/Windows-Related/Get-disk_and_formate"
+art: disks
 ---
 
 When you add several disks to a Windows server, setting each one up by hand gets old quickly. This script finds the new ones and prepares them all.

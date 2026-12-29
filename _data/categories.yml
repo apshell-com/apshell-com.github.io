@@ -1,0 +1,8 @@
+# One entry per topic. The color is used for its cable, server and post covers.
+- { name: Azure, color: "#4cc9f0" }
+- { name: Active Directory, color: "#ffc933" }
+- { name: Windows Server, color: "#5b9dff" }
+- { name: VMware, color: "#6fdc8c" }
+- { name: PowerShell, color: "#b9a2ff" }
+- { name: Homelab, color: "#ff9457" }
+- { name: 3D Printing, color: "#ff85b3" }

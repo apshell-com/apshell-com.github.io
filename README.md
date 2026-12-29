@@ -15,20 +15,24 @@ description: "One sentence for the card on the home page."
 date: 2027-01-05 09:00:00 -0600
 categories: [PowerShell]
 tags: [powershell, reporting]
-cover: |
-  PS C:\> Get-Something
+art: prompt
 source: "https://github.com/amolsp777/PowerShell_Scripts"
 ---
 ```
 
-- `cover` is the text shown on the card. To use a picture, upload it to `assets/img` and replace `cover` with `image: /assets/img/my-picture.jpg`.
+- `art` is the cover drawing. Choose one: backup, blocks, calendar, containers, disks, extend, groups, key, pipeline, printer, prompt, pulse, servers, shield, sort or sync.
 - `source` adds a button to the end of the post. Leave the line out if you don't need it.
 - A post with a future date stays hidden until the site is next built after that date.
 
 ## Change other pages
 
+- Topics and their colors: `_data/categories.yml`. A post's category must match a name there to get its color and its place in the rack.
 - Scripts: `_data/scripts.yml`
 - Projects: `_data/projects.yml`
 - Menu and contact links: `_data/menu.yml` and `_data/contact.yml`
-- About: `about.md`
-- Site name, address and tagline: `_config.yml`
+- About: `about.html`
+- Site name, address and description: `_config.yml`
+
+## The home page
+
+`assets/home.js` holds the shell commands and the on-call game. `assets/tools.js` holds the calculators on the Tools page.

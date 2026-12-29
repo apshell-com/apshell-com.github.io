@@ -4,13 +4,9 @@ description: "Six commands to see replication health, find errors and force a sy
 date: 2025-04-11 09:00:00 -0600
 categories: [Active Directory]
 tags: [active directory, windows, troubleshooting]
-cover: |
-  C:\> repadmin /replsummary
-  C:\> repadmin /showrepl
-  C:\> repadmin /queue
-  C:\> repadmin /syncall dc1 /Aed
 source: "https://github.com/amolsp777/Active-Directory/tree/HEAD/Replication"
 source_label: "See the original note on GitHub"
+art: sync
 ---
 
 `repadmin` answers most replication questions from one command prompt. Run it on a domain controller, or on a machine with the AD DS tools installed.

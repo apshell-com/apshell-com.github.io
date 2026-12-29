@@ -4,14 +4,8 @@ description: "Use DiskPart through PowerShell remoting after you've grown a VM's
 date: 2025-06-06 09:00:00 -0600
 categories: [VMware]
 tags: [vmware, windows, powershell, storage]
-cover: |
-  $diskpartScript = @"
-  rescan
-  select volume C
-  extend
-  exit
-  "@
 source: "https://github.com/amolsp777/PowerShell_Scripts/tree/HEAD/VMWare-Related/VMware_Expand%20Disk1%20and%20C%20Drive%20partition"
+art: extend
 ---
 
 After you grow a VM's disk, Windows still needs to extend the C: partition into the new space. This does it remotely with `diskpart`, without logging in to the server.

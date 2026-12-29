@@ -4,14 +4,9 @@ description: "Terraform builds the Ubuntu VM, then a script joins it to Active D
 date: 2024-07-01 09:00:00 -0600
 categories: [Azure]
 tags: [azure, terraform, linux, active directory]
-cover: |
-  PS C:\> terraform init
-  PS C:\> terraform plan
-  PS C:\> terraform apply
-  
-  Apply complete!
 source: "https://github.com/amolsp777/Terraform/tree/HEAD/Azure/LinuxVM"
 source_label: "Get the code on GitHub"
+art: blocks
 ---
 
 This Terraform code creates an Ubuntu VM in Azure, then runs a script that joins it to your Active Directory domain.

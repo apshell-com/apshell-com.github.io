@@ -4,8 +4,8 @@ description: "Find empty groups, nested groups and groups with no owner, all in 
 date: 2026-01-12 09:00:00 -0600
 categories: [Active Directory]
 tags: [active directory, powershell, reporting]
-image: /assets/img/ad-dashboard-cover.jpg
 source: "https://github.com/amolsp777/PowerShell_Scripts/tree/HEAD/Active%20Directory%20Related/Get-ADGroupMember_count"
+art: groups
 ---
 
 `Get-ADGroupMember_NoRecursive_count.ps1` counts the direct members of your AD groups and turns the results into an interactive HTML dashboard. It also saves a CSV if you want to work with the data yourself.

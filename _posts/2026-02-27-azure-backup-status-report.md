@@ -4,13 +4,8 @@ description: "One script for VMs, file shares and blobs, with last backup time, 
 date: 2026-02-27 09:00:00 -0600
 categories: [Azure]
 tags: [azure, powershell, backup, reporting]
-cover: |
-  PS C:\> .\Get-AzureBackupStatus.ps1
-  
-  Azure VM       Protected
-  File share     Protected
-  Blob storage   Protected
 source: "https://github.com/amolsp777/PowerShell_Scripts/tree/HEAD/Azure/Get-AzureBackupStatus"
+art: backup
 ---
 
 `Get-AzureBackupStatus.ps1` lists every resource protected by Azure Backup, across both Recovery Services vaults and Backup vaults. It's useful for audits, and for a quick look at what is protected and when it will be deleted.

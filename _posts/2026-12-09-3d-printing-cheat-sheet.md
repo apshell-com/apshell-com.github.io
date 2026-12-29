@@ -4,9 +4,9 @@ description: "Nine illustrated pages you can print, from your first layer to mul
 date: 2026-12-09 09:00:00 -0600
 categories: [3D Printing]
 tags: [3d printing, cheat sheet]
-image: /assets/img/cheat-sheet-cover.jpg
 source: "https://amolsp777.github.io/3D-Printing-Cheat-Sheet/"
 source_label: "Open the cheat sheet"
+art: printer
 ---
 
 This cheat sheet covers FDM 3D printing in nine illustrated pages. It works with any FDM printer and with Cura, PrusaSlicer, OrcaSlicer or Bambu Studio.

@@ -4,13 +4,8 @@ description: "Check each domain controller for a user, group or computer when re
 date: 2024-09-25 09:00:00 -0600
 categories: [Active Directory]
 tags: [active directory, powershell, troubleshooting]
-cover: |
-  DomainController  Status
-  ----------------  ------
-  DC1               Present
-  DC2               Not present
-  DC3               Present
 source: "https://github.com/amolsp777/PowerShell_Scripts/tree/HEAD/Active%20Directory%20Related/Check_ADobject_Status"
+art: servers
 ---
 
 You create an account, but one site says it doesn't exist. This script asks every domain controller whether it has the object, so you can see where replication is behind.

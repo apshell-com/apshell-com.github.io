@@ -1,6 +1,5 @@
+- { name: Posts, url: /archive/ }
 - { name: Scripts, url: /scripts.html }
 - { name: Projects, url: /projects.html }
-- { name: Categories, url: /categories/ }
-- { name: Tags, url: /tags/ }
-- { name: Archive, url: /archive/ }
+- { name: Tools, url: /tools.html }
 - { name: About, url: /about.html }

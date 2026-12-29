@@ -4,14 +4,9 @@ description: "Many systems block root login over SSH. Here's how to allow it in 
 date: 2025-07-31 09:00:00 -0600
 categories: [Homelab]
 tags: [proxmox, linux, ssh, homelab]
-cover: |
-  # /etc/ssh/sshd_config
-  
-  PermitRootLogin yes
-  
-  $ systemctl restart ssh
 source: "https://github.com/amolsp777/ProxmoxPVE/blob/HEAD/Setup%20Notes/ubuntu-lxc-enable-ssh.md"
 source_label: "See the original note on GitHub"
+art: key
 ---
 
 If SSH refuses the root login on a new LXC container, the usual cause is the `PermitRootLogin` setting. Many systems turn root login off, or allow it only with a key.

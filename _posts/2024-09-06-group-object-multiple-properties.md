@@ -4,11 +4,8 @@ description: "How Group-Object handles several properties, with a salary report 
 date: 2024-09-06 09:00:00 -0600
 categories: [PowerShell]
 tags: [powershell, reporting]
-cover: |
-  Import-Csv employees.csv |
-    Group-Object Department,
-                 JobTitle
 source: "https://github.com/amolsp777/PowerShell_Scripts/tree/HEAD/_Common_Misc/Explanation%20of%20Group-Object%20for%20Multiple%20Properties"
+art: sort
 ---
 
 `Group-Object` can group by several properties at once. List them with commas, and you get one group for each combination.

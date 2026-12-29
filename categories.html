@@ -1,12 +1,13 @@
 ---
 title: Categories
 permalink: /categories/
+layout: page
 ---
 <h1>Categories</h1>
 {%- assign cats = site.categories | sort %}
 {%- for c in cats %}
 <section class="group" id="{{ c[0] | slugify }}">
-  <h2>{{ c[0] }}</h2>
+  <h2 class="plug" style="--c:{% assign cn = c[0] %}{% include color.html cat=cn %}">{{ c[0] }}</h2>
   <ul class="rows">{% for p in c[1] %}{% include postrow.html post=p %}{% endfor %}</ul>
 </section>
 {%- endfor %}

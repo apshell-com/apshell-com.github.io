@@ -4,12 +4,8 @@ description: "A short PowerCLI loop that shows the boot and encryption settings 
 date: 2023-03-06 09:00:00 -0600
 categories: [VMware]
 tags: [vmware, powercli, security]
-cover: |
-  foreach ($esx in Get-VMHost) {
-    $esxcli = Get-EsxCli `
-      -VMHost $esx -V2
-  }
 source: "https://github.com/amolsp777/VMWare_scripts/tree/HEAD/Check%20ESXi%20Secure%20boot"
+art: shield
 ---
 
 Connect to your vCenter server, then run this to see how each ESXi host is set up.

@@ -1,25 +1,77 @@
 ---
-title: Home
+title: PowerShell scripts, admin guides and homelab notes
+script: /assets/home.js
 ---
-<h1 class="hide">Latest posts</h1>
-<ul class="cards">
-{%- for post in paginator.posts %}
-  <li>
-    <a class="card" href="{{ post.url | relative_url }}">
-      <span class="text">
-        <strong>{{ post.title }}</strong>
-        <span class="sum">{{ post.description }}</span>
-        <span class="meta"><span>{% include date.html d=post.date %}</span><span>{{ post.categories[0] }}</span></span>
-      </span>
-      <span class="cover">{% include cover.html post=post %}</span>
-    </a>
-  </li>
-{%- endfor %}
-</ul>
-{%- if paginator.total_pages > 1 %}
-<nav class="pager" aria-label="Pages">
-  {%- for n in (1..paginator.total_pages) %}
-  <a href="{% if n == 1 %}{{ '/' | relative_url }}{% else %}{{ '/page' | append: n | append: '/' | relative_url }}{% endif %}"{% if n == paginator.page %} aria-current="page"{% endif %}>{{ n }}</a>
+<section class="hero">
+  <div class="wrap">
+    <div class="pitch">
+      <h1>Scripts, guides and homelab notes</h1>
+      <p>From Amol Patil, for people who look after servers.</p>
+      <div class="shell" id="shell">
+        <div id="log" role="log" aria-label="AP Shell output" tabindex="0"><p>AP Shell is ready. Type a command, or pick one below.</p><p class="dim">Latest posts:</p>{% for p in site.posts limit: 4 %}<p>{{ forloop.index }}  <a href="{{ p.url | relative_url }}">{{ p.title }}</a></p>{% endfor %}</div>
+        <form id="cli"><label for="cmd">PS C:\&gt;</label><input id="cmd" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Type a command" placeholder="help"></form>
+        <div class="try" aria-label="Commands to try">
+          <button type="button">help</button><button type="button">Get-Post azure</button><button type="button">Get-Random</button><button type="button">Test-Connection</button><button type="button">Start-OnCall</button>
+        </div>
+      </div>
+    </div>
+    <div class="rack" id="rack">
+      <svg class="cables" id="cables" aria-hidden="true"></svg>
+      <div class="panel" aria-hidden="true">{% for i in (1..14) %}<i></i>{% endfor %}</div>
+      <ul>
+      {%- for c in site.data.categories %}
+        {%- assign n = site.categories[c.name] | size %}
+        <li><a class="unit" style="--c:{{ c.color }};--d:{{ forloop.index }}" href="{{ '/categories/' | relative_url }}#{{ c.name | slugify }}" data-name="{{ c.name }}" data-count="{{ n }}">
+          <span class="bays" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+          <span class="unit-name">{{ c.name }}</span>
+          <span class="unit-n">{{ n }} {% if n == 1 %}post{% else %}posts{% endif %}</span>
+          <span class="leds" aria-hidden="true"><i></i><i></i></span>
+          <span class="port" aria-hidden="true"></span>
+        </a></li>
+      {%- endfor %}
+      </ul>
+      <div class="ups"><p id="lcd" role="status">All systems up</p><button type="button" id="oncall">Go on call</button></div>
+    </div>
+  </div>
+</section>
+{%- assign top = site.posts | first %}
+<section class="wrap lead">
+  <a class="feature" href="{{ top.url | relative_url }}">
+    {% include art.html post=top %}
+    <span class="feature-text">
+      <span class="meta"><span class="plug" style="--c:{% include color.html cat=top.categories.first %}">{{ top.categories[0] }}</span>{% include date.html d=top.date %}</span>
+      <strong>{{ top.title }}</strong>
+      <span class="sum">{{ top.description }}</span>
+      <span class="button">Read the post</span>
+    </span>
+  </a>
+</section>
+<section class="wrap latest">
+  <div class="latest-head">
+    <h2>More posts</h2>
+    <div class="cats" id="cats" role="group" aria-label="Show posts about" hidden>
+      <button type="button" data-cat="" aria-pressed="true">All</button>
+      {%- for c in site.data.categories %}
+      <button type="button" data-cat="{{ c.name | slugify }}" class="plug" style="--c:{{ c.color }}" aria-pressed="false">{{ c.name }}</button>
+      {%- endfor %}
+    </div>
+  </div>
+  <ul class="grid" id="grid">
+  {%- for post in site.posts %}
+    {%- if forloop.first %}{% continue %}{% endif %}
+    {% include card.html post=post %}
   {%- endfor %}
-</nav>
-{%- endif %}
+  </ul>
+  <p id="none" hidden>The only post on this topic is the featured one at the top.</p>
+  <button type="button" class="plain more" id="more" hidden>Show older posts</button>
+</section>
+<section class="toolband">
+  <div class="wrap">
+    <h2>Small tools for busy admins</h2>
+    <ul>
+      <li><a href="{{ '/tools.html' | relative_url }}#subnet"><strong>Subnet calculator</strong><span>Network, broadcast, mask and usable hosts for any IPv4 range.</span></a></li>
+      <li><a href="{{ '/tools.html' | relative_url }}#password"><strong>Password generator</strong><span>Random passwords made in your browser and never sent anywhere.</span></a></li>
+      <li><a href="{{ '/tools.html' | relative_url }}#copy"><strong>Copy time estimate</strong><span>How long that file copy will take over your network link.</span></a></li>
+    </ul>
+  </div>
+</section>

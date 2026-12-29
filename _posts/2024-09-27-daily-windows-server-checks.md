@@ -4,14 +4,9 @@ description: "Uptime, reboots, disk space, memory and errors, with one short com
 date: 2024-09-27 09:00:00 -0600
 categories: [Windows Server]
 tags: [windows, powershell, cheat sheet]
-cover: |
-  PS C:\> Get-Volume
-  
-  C   OS      42.10 GB free
-  D   Data   318.55 GB free
-  E   Logs     9.72 GB free
 source: "https://github.com/amolsp777/PowerShell_Scripts/tree/HEAD/_System%20Admin%20Daily%20Use"
 source_label: "See the original note on GitHub"
+art: pulse
 ---
 
 These are the commands to keep close for a quick look at a server.

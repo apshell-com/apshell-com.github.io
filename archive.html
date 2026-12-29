@@ -1,6 +1,7 @@
 ---
 title: Archive
 permalink: /archive/
+layout: page
 ---
 <h1>Archive</h1>
 {%- assign years = site.posts | group_by_exp: "p", "p.date | date: '%Y'" %}

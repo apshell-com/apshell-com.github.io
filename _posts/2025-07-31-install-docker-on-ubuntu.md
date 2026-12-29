@@ -4,14 +4,9 @@ description: "The full set of commands, from Docker's own repository to running 
 date: 2025-07-31 09:00:00 -0600
 categories: [Homelab]
 tags: [docker, linux, ubuntu, homelab]
-cover: |
-  $ sudo apt install docker-ce
-  $ sudo systemctl enable docker
-  $ sudo docker run hello-world
-  
-  Hello from Docker!
 source: "https://github.com/amolsp777/ProxmoxPVE/blob/HEAD/Setup%20Notes/Install%20Docker%20on%20Ubuntu.md"
 source_label: "See the original note on GitHub"
+art: containers
 ---
 
 These steps install Docker from Docker's own repository. They work on Ubuntu 20.04, 22.04 and similar releases.

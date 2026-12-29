@@ -1,0 +1,1 @@
+{%- assign cc = site.data.categories | where: "name", include.cat | first -%}{{ cc.color | default: "#b9a2ff" }}

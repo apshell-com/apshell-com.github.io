@@ -1,100 +1,108 @@
 const $ = s => document.querySelector(s);
-const root = document.documentElement;
+const root = document.documentElement, base = document.body.dataset.base;
 function el(tag, props = {}, ...kids) {
   const e = Object.assign(document.createElement(tag), props);
   e.append(...kids);
   return e;
 }
+const norm = s => s.toLowerCase().replace(/[-_]/g, " ");
 
 /* Light and dark */
 const themeBtn = $("#theme");
-function label() { themeBtn.textContent = root.dataset.theme === "dark" ? "Light mode" : "Dark mode"; }
-themeBtn.addEventListener("click", () => {
-  root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark";
-  try { localStorage.setItem("theme", root.dataset.theme); } catch (e) {}
-  label();
-});
-label();
+function setTheme(t) {
+  if (t) { root.dataset.theme = t; try { localStorage.setItem("theme", t); } catch (e) {} }
+  themeBtn.textContent = root.dataset.theme === "dark" ? "Light" : "Dark";
+  themeBtn.setAttribute("aria-label", `Switch to ${themeBtn.textContent.toLowerCase()} mode`);
+}
+themeBtn.addEventListener("click", () => setTheme(root.dataset.theme === "dark" ? "light" : "dark"));
+setTheme();
 
 /* Menu on small screens */
-const menu = $("#menu"), shade = $("#shade");
-function setMenu(open) {
-  document.body.classList.toggle("open", open);
-  menu.setAttribute("aria-expanded", open);
-  shade.hidden = !open;
-  if (open) $("#side nav a").focus();
-}
-menu.addEventListener("click", () => setMenu(!document.body.classList.contains("open")));
-shade.addEventListener("click", () => setMenu(false));
+const menu = $("#menu"), nav = $("#nav");
+function setMenu(open) { nav.classList.toggle("open", open); menu.setAttribute("aria-expanded", open); }
+menu.addEventListener("click", () => setMenu(!nav.classList.contains("open")));
 
-/* Search */
-const q = $("#q"), found = $("#found");
+/* Search palette */
+const palette = $("#palette"), q = $("#q"), found = $("#found");
 let index;
-async function load() {
-  if (!index) index = fetch(document.body.dataset.base + "/search.json").then(r => r.json()).catch(() => { index = null; return []; });
+function load() {
+  if (!index) index = fetch(base + "/search.json").then(r => r.json()).catch(() => { index = null; return []; });
   return index;
 }
-const norm = s => s.toLowerCase().replace(/[-_]/g, " ");
-q.addEventListener("focus", load);
-q.addEventListener("input", async () => {
+const search = (items, text) => {
+  const words = norm(text).split(/\s+/).filter(Boolean);
+  return items.filter(i => words.every(w => norm(`${i.t} ${i.d} ${i.k}`).includes(w)));
+};
+async function drawSearch() {
   const items = await load();
-  const words = norm(q.value).split(/\s+/).filter(Boolean);
-  if (!words.length) { found.hidden = true; return; }
-  const hits = items.filter(i => words.every(w => norm(`${i.t} ${i.d} ${i.k}`).includes(w)));
-  found.replaceChildren(...hits.slice(0, 8).map(i => el("a", { href: i.u },
+  const hits = q.value.trim() ? search(items, q.value).slice(0, 9) : items.filter(i => i.y === "Post" || i.y === "Tool").slice(0, 6);
+  found.replaceChildren(...hits.map(i => el("a", { href: i.u },
     el("strong", { textContent: i.t }), el("span", { textContent: i.y }), el("small", { textContent: i.d }))));
   if (!hits.length) found.append(el("p", { textContent: "Nothing matches. Try a shorter word, such as disk." }));
-  found.hidden = false;
+}
+function openSearch() { if (!palette.open) { palette.showModal(); q.select(); drawSearch(); } }
+$("#find").addEventListener("click", openSearch);
+q.addEventListener("input", drawSearch);
+palette.addEventListener("click", e => { if (e.target === palette || e.target.closest("a")) palette.close(); });
+palette.addEventListener("keydown", e => {
+  const links = [...found.querySelectorAll("a")], n = links.indexOf(document.activeElement);
+  if (e.key === "Enter" && document.activeElement === q && links[0]) { e.preventDefault(); links[0].click(); }
+  if (e.key === "ArrowDown") { e.preventDefault(); links[Math.min(n + 1, links.length - 1)]?.focus(); }
+  if (e.key === "ArrowUp") { e.preventDefault(); (n > 0 ? links[n - 1] : q).focus(); }
 });
-q.addEventListener("keydown", e => {
-  const links = [...found.querySelectorAll("a")];
-  if (found.hidden || !links.length) return;
-  if (e.key === "Enter") links[0].click();
-  if (e.key === "ArrowDown") { e.preventDefault(); links[0].focus(); }
-});
-found.addEventListener("keydown", e => {
-  if (e.key !== "ArrowDown" && e.key !== "ArrowUp") return;
-  e.preventDefault();
-  const links = [...found.querySelectorAll("a")], n = links.indexOf(document.activeElement) + (e.key === "ArrowDown" ? 1 : -1);
-  (n < 0 ? q : links[Math.min(n, links.length - 1)]).focus();
-});
-addEventListener("click", e => { if (!e.target.closest(".search")) found.hidden = true; });
 addEventListener("keydown", e => {
-  if (e.key === "Escape") {
-    if (!found.hidden) { found.hidden = true; q.focus(); }
-    if (document.body.classList.contains("open")) { setMenu(false); menu.focus(); }
-  } else if (e.key === "/" && !/^(INPUT|TEXTAREA)$/.test(document.activeElement.tagName)) { e.preventDefault(); q.focus(); }
+  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") { e.preventDefault(); openSearch(); }
+  else if (e.key === "/" && !/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName)) { e.preventDefault(); openSearch(); }
+  else if (e.key === "Escape" && nav.classList.contains("open")) { setMenu(false); menu.focus(); }
 });
 
-/* Posts: contents list and copy buttons */
+/* Posts: contents list, reading progress, copy buttons */
 const heads = [...document.querySelectorAll(".post .body h2[id]")];
 if (heads.length > 1) {
   const toc = $("#toc");
   toc.append(el("ul", {}, ...heads.map(h => el("li", {}, el("a", { href: "#" + h.id, textContent: h.textContent })))));
   toc.hidden = false;
+  const links = [...toc.querySelectorAll("a")];
+  const mark = () => {
+    let n = heads.filter(h => h.getBoundingClientRect().top < 140).length - 1;
+    links.forEach((a, i) => i === n ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current"));
+  };
+  addEventListener("scroll", mark, { passive: true });
+  mark();
+}
+const bar = $("#progress"), body = $(".post .body");
+if (bar && body) {
+  const move = () => {
+    const r = body.getBoundingClientRect();
+    bar.style.transform = `scaleX(${Math.min(1, Math.max(0, (100 - r.top) / Math.max(1, r.height - innerHeight + 200)))})`;
+  };
+  addEventListener("scroll", move, { passive: true });
+  move();
 }
 document.querySelectorAll(".body div.highlighter-rouge").forEach(box => {
-  const b = el("button", { type: "button", className: "copy", textContent: "Copy" });
+  const lang = [...box.classList].find(c => c.startsWith("language-"))?.slice(9);
+  const names = { powershell: "PowerShell", bash: "Bash", yaml: "YAML", hcl: "Terraform", text: "Text" };
+  const b = el("button", { type: "button", textContent: "Copy" });
   b.addEventListener("click", async () => {
     try { await navigator.clipboard.writeText(box.querySelector("code").textContent); b.textContent = "Copied"; }
     catch (e) { b.textContent = "Select the text to copy it"; }
     setTimeout(() => { b.textContent = "Copy"; }, 2000);
   });
-  box.append(b);
+  box.prepend(el("div", { className: "code-top" }, el("span", { textContent: names[lang] || "Code" }), b));
 });
 document.querySelectorAll(".body table").forEach(t => { const w = el("div", { className: "scroll", tabIndex: 0 }); t.replaceWith(w); w.append(t); });
 
 /* Filter tabs on Scripts and Projects */
-const bar = $("#filters");
-if (bar) {
+const filters = $("#filters");
+if (filters) {
   const groups = [...document.querySelectorAll("[data-group]")];
   const draw = () => {
     const now = groups.some(g => g.dataset.group === location.hash.slice(1)) ? location.hash.slice(1) : "all";
     groups.forEach(g => { g.hidden = now !== "all" && g.dataset.group !== now; });
-    bar.querySelectorAll("a").forEach(a => a.hash === "#" + now ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current"));
+    filters.querySelectorAll("a").forEach(a => a.hash === "#" + now ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current"));
   };
-  bar.append(el("a", { href: "#all", textContent: "All" }), ...groups.map(g => el("a", { href: "#" + g.dataset.group, textContent: g.querySelector("h2").textContent })));
-  bar.hidden = false;
+  filters.append(el("a", { href: "#all", textContent: "All" }), ...groups.map(g => el("a", { href: "#" + g.dataset.group, textContent: g.querySelector("h2").textContent })));
+  filters.hidden = false;
   addEventListener("hashchange", draw);
   draw();
 }

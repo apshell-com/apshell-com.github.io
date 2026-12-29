@@ -1,0 +1,39 @@
+---
+title: Tools
+layout: page
+permalink: /tools.html
+script: /assets/tools.js
+description: "A subnet calculator, a password generator and a copy time estimate."
+---
+<h1>Tools</h1>
+<p class="intro">Everything here runs in your browser. Nothing you type leaves this page.</p>
+<div class="tools">
+<section id="subnet" class="tool">
+  <h2>Subnet calculator</h2>
+  <label for="cidr">IPv4 address and prefix</label>
+  <input id="cidr" type="text" value="192.168.10.37/26" inputmode="text" autocomplete="off" spellcheck="false" aria-describedby="cidr-msg">
+  <p id="cidr-msg" class="msg" role="status"></p>
+  <div class="bits" id="bits" aria-hidden="true"></div>
+  <dl id="net"></dl>
+</section>
+<section id="password" class="tool">
+  <h2>Password generator</h2>
+  <label for="len">Length: <output id="len-out" for="len">24</output> characters</label>
+  <input id="len" type="range" min="12" max="64" value="24">
+  <label class="check"><input type="checkbox" id="sym" checked> Include symbols</label>
+  <p class="pw" id="pw"></p>
+  <p class="row"><button type="button" class="button" id="pw-copy">Copy password</button><button type="button" class="plain" id="pw-new">Make another</button></p>
+  <p class="msg" id="pw-msg" role="status"></p>
+</section>
+<section id="copy" class="tool">
+  <h2>Copy time estimate</h2>
+  <div class="row"><span><label for="size">Data to copy</label><input id="size" type="number" min="0" step="any" value="500"></span>
+  <span><label for="unit">Unit</label><select id="unit"><option value="1e6">MB</option><option value="1e9" selected>GB</option><option value="1e12">TB</option></select></span></div>
+  <label for="speed">Network link</label>
+  <select id="speed"><option value="1e8">100 Mbps</option><option value="1e9" selected>1 Gbps</option><option value="2.5e9">2.5 Gbps</option><option value="1e10">10 Gbps</option><option value="2.5e10">25 Gbps</option></select>
+  <label for="eff">Real-world speed: <output id="eff-out" for="eff">70</output>% of the link</label>
+  <input id="eff" type="range" min="10" max="100" step="5" value="70">
+  <p class="big" id="eta" role="status"></p>
+  <p class="msg">Small files, antivirus and slow disks can make a copy take much longer.</p>
+</section>
+</div>

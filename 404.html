@@ -1,7 +1,15 @@
 ---
 title: Page not found
+layout: page
 permalink: /404.html
 sitemap: false
 ---
 <h1>Page not found</h1>
-<p class="intro">Search above, or <a href="{{ '/' | relative_url }}">go to the latest posts</a>.</p>
+<pre class="err"><span id="gone">this-page</span> : The term '<span class="gone2">this-page</span>' is not recognized
+as the name of a page on this site. Check the spelling and try again.
+    + CategoryInfo : ObjectNotFound: (404:Page) []</pre>
+<p><a class="button" href="{{ '/' | relative_url }}">Go to the home page</a></p>
+<script>
+(function(){var p=location.pathname.split("/").filter(Boolean).pop()||"this-page";try{p=decodeURIComponent(p)}catch(e){}
+p=p.slice(0,40);document.getElementById("gone").textContent=p;document.querySelector(".gone2").textContent=p})();
+</script>
