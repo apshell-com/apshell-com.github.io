@@ -6,7 +6,7 @@ script: /assets/home.js
   <div class="wrap">
     <div class="pitch">
       <h1>Scripts, guides and homelab notes</h1>
-      <p>From Amol Patil, for people who look after servers.</p>
+      <p>From Amol Patil, for people who look after infrastructure.</p>
       <div class="shell" id="shell">
         <div id="log" role="log" aria-label="AP Shell output" tabindex="0"><p>AP Shell is ready. Type a command, or pick one below.</p><p class="dim">Latest posts:</p>{% for p in site.posts limit: 4 %}<p>{{ forloop.index }}  <a href="{{ p.url | relative_url }}">{{ p.title }}</a></p>{% endfor %}</div>
         <form id="cli"><label for="cmd">PS C:\&gt;</label><input id="cmd" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Type a command" placeholder="help"></form>
