@@ -6,7 +6,7 @@ script: /assets/home.js
 <section class="hero">
   <div class="wrap">
     <div class="pitch">
-      <h1><span class="h1-name">{{ site.title }}<span class="vh"> | </span></span>{{ site.tagline | escape }}</h1>
+      <h1>{{ site.tagline | escape }}</h1>
       <p>{{ site.description }}</p>
       <div class="shell" id="shell">
         <div id="log" role="log" aria-label="AP Shell output" tabindex="0"><p>AP Shell is ready. Type a command, or pick one below.</p><p class="dim">Latest posts:</p>{% for p in site.posts limit: 4 %}<p>{{ forloop.index }}  <a href="{{ p.url | relative_url }}">{{ p.title }}</a></p>{% endfor %}</div>
