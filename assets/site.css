@@ -551,6 +551,7 @@ fieldset{margin:8px 0 0;padding:0;border:0;min-width:0}
 .highlight .nb,.highlight .nf,.highlight .nc,.highlight .na,.highlight .nt{color:#ffe56b}
 .highlight .nv,.highlight .vi{color:#a4f59c}
 .highlight .m,.highlight .mi,.highlight .mf{color:#ffc9a3}
+.highlight .err{margin:0;padding:0;border-radius:0;background:none;color:inherit;font:inherit;white-space:inherit;overflow-wrap:inherit}
 
 @media (max-width:1140px){
   .find kbd{display:none}
