@@ -1,6 +1,6 @@
 ---
 # &#124; is the | sign. A plain | is dropped from link previews.
-title: "AP Shell &#124; Technology, Automation & Projects"
+title: "APShell &#124; Technology, Automation & Projects"
 script: /assets/home.js
 ---
 <section class="hero">
@@ -9,7 +9,7 @@ script: /assets/home.js
       <h1>{{ site.tagline | escape }}</h1>
       <p>{{ site.description }}</p>
       <div class="shell" id="shell">
-        <div id="log" role="log" aria-label="AP Shell output" tabindex="0"><p>AP Shell is ready. Type a command, or pick one below.</p><p class="dim">Latest posts:</p>{% for p in site.posts limit: 4 %}<p>{{ forloop.index }}  <a href="{{ p.url | relative_url }}">{{ p.title }}</a></p>{% endfor %}</div>
+        <div id="log" role="log" aria-label="APShell output" tabindex="0"><p>APShell is ready. Type a command, or pick one below.</p><p class="dim">Latest posts:</p>{% for p in site.posts limit: 4 %}<p>{{ forloop.index }}  <a href="{{ p.url | relative_url }}">{{ p.title }}</a></p>{% endfor %}</div>
         <form id="cli"><label for="cmd">PS C:\&gt;</label><input id="cmd" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Type a command" placeholder="help"></form>
         <div class="try" aria-label="Commands to try">
           <button type="button">help</button><button type="button">Get-Post azure</button><button type="button">Get-Random</button><button type="button">Test-Connection</button><button type="button">Start-OnCall</button>

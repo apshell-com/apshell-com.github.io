@@ -1,6 +1,6 @@
-# AP Shell
+# APShell
 
-The AP Shell blog and script library. GitHub Pages builds it with Jekyll, so there is nothing to install.
+The APShell blog and script library. GitHub Pages builds it with Jekyll, so there is nothing to install.
 
 ## Add a post
 

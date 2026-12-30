@@ -1,4 +1,4 @@
-title: AP Shell
+title: APShell
 # The tagline shows on the home page and in the footer. The home page's browser title is in index.html.
 tagline: Technology, Automation & Projects
 description: Scripts, guides, tools and homelab notes by Amol Patil.
@@ -25,7 +25,7 @@ defaults:
   - scope: { path: "", type: pages }
     values: { layout: default }
   - scope: { path: "" }
-    values: { image: /assets/img/social.png?v=3 }
+    values: { image: /assets/img/social.png?v=4 }
 
 exclude: [README.md]
 

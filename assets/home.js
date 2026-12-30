@@ -1,4 +1,4 @@
-/* The home page: rack cables, the AP Shell prompt, the on-call game and post filters. */
+/* The home page: rack cables, the APShell prompt, the on-call game and post filters. */
 const rack = $("#rack"), units = [...document.querySelectorAll(".unit")], lcd = $("#lcd");
 
 /* Cables run from the patch panel, down the side, into each server. */
