@@ -33,7 +33,7 @@ source: "https://github.com/amolsp777/PowerShell_Scripts"
 - Tools navigator: `_data/tools.yml`, with the tools themselves in `tools.html` and `assets/tools.js`
 - Menu and contact links: `_data/menu.yml` and `_data/contact.yml`
 - About: `about.html`
-- Site name, address and description: `_config.yml`
+- Site name, tagline, address and description: `_config.yml`
 
 ## The home page
 

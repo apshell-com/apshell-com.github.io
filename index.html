@@ -1,12 +1,13 @@
 ---
-title: PowerShell scripts, admin guides and homelab notes
+# &#124; is the | sign. A plain | is dropped from link previews.
+title: "AP Shell &#124; Technology, Automation & Projects"
 script: /assets/home.js
 ---
 <section class="hero">
   <div class="wrap">
     <div class="pitch">
-      <h1>Scripts, guides and homelab notes</h1>
-      <p>From Amol Patil, for people who look after infrastructure.</p>
+      <h1><span class="h1-name">{{ site.title }}<span class="vh"> | </span></span>{{ site.tagline | escape }}</h1>
+      <p>{{ site.description }}</p>
       <div class="shell" id="shell">
         <div id="log" role="log" aria-label="AP Shell output" tabindex="0"><p>AP Shell is ready. Type a command, or pick one below.</p><p class="dim">Latest posts:</p>{% for p in site.posts limit: 4 %}<p>{{ forloop.index }}  <a href="{{ p.url | relative_url }}">{{ p.title }}</a></p>{% endfor %}</div>
         <form id="cli"><label for="cmd">PS C:\&gt;</label><input id="cmd" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Type a command" placeholder="help"></form>

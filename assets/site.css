@@ -50,7 +50,9 @@ kbd{font:600 .78rem/1 var(--mono);padding:3px 6px;border:1px solid currentColor;
 /* Hero */
 .hero{background:var(--navy);color:#fff;overflow:hidden}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:56px;align-items:center;padding-block:52px 68px}
-.hero h1{font-size:clamp(2.2rem,4.6vw,3.9rem);font-weight:850}
+.hero h1{font-size:clamp(2.1rem,4.2vw,3.5rem);font-weight:850}
+.h1-name{display:block;margin-bottom:.3em;color:var(--cmd);font-size:.5em}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .pitch > p{margin:18px 0 28px;max-width:46ch;color:#c6d5e9;font-size:1.15rem}
 .shell{background:#001533;border-radius:10px;font:400 .93rem/1.65 var(--mono);overflow:hidden}
 #log{height:216px;padding:16px 18px 6px;overflow-y:auto;overscroll-behavior:contain}

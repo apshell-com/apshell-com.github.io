@@ -1,5 +1,7 @@
 title: AP Shell
-description: PowerShell scripts, admin guides and homelab notes by Amol Patil.
+# The tagline shows on the home page and in the footer. The home page's browser title is in index.html.
+tagline: Technology, Automation & Projects
+description: Scripts, guides, tools and homelab notes by Amol Patil.
 url: "https://apshell-com.github.io"
 baseurl: ""
 timezone: America/Chicago
@@ -23,7 +25,7 @@ defaults:
   - scope: { path: "", type: pages }
     values: { layout: default }
   - scope: { path: "" }
-    values: { image: /assets/img/social.png }
+    values: { image: /assets/img/social.png?v=2 }
 
 exclude: [README.md]
 
