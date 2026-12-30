@@ -6,10 +6,10 @@ categories: [Active Directory]
 tags: [active directory, windows, powershell, security]
 art: shield
 image:
-  path: /assets/img/ntlm-signing.png
+  path: /assets/img/ntlm-checkpoint.png
   width: 2400
   height: 1260
-  alt: "Today a client that doesn't sign is let in but logged. From May 2027 the server rejects it. In the log, flags 0xE0888215 mean the client signs and 0xA0888205 mean it doesn't."
+  alt: "NTLM checkpoint opens May 2027. Boxes on a conveyor belt reach a checkpoint: signed ones go into the server, unsigned ones are diverted into a reject bin."
 ---
 
 In **May 2027**, Windows servers will start requiring NTLM signing by default. A client that doesn't offer it won't be able to sign in with NTLM. That could be an old scanner, or that one app nobody wants to touch.

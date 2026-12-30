@@ -21,7 +21,7 @@ source: "https://github.com/amolsp777/PowerShell_Scripts"
 ```
 
 - `art` is the cover drawing. Choose one: backup, blocks, calendar, containers, disks, extend, groups, key, pipeline, printer, prompt, pulse, servers, shield, sort, sync, vm-disk, vm-host or vm-secure.
-- `image` (optional) replaces the drawing at the top of the post and sets the picture shown when the post is shared. Give it a `path`, `width`, `height` and `alt`, as in the NTLM signing post. Cards still use `art`. The scripts that draw the sketches are in `_sketches`.
+- `image` (optional) replaces the drawing at the top of the post and sets the picture shown when the post is shared. Give it a `path`, `width`, `height` and `alt`, as in the NTLM signing post. Cards still use `art`. The scripts that draw these pictures are in `_sketches`.
 - `source` adds a button to the end of the post. Leave the line out if you don't need it.
 - A post with a future date stays hidden until the site is next built after that date.
 
