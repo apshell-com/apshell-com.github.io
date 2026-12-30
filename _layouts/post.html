@@ -9,7 +9,9 @@ layout: default
     {%- assign words = content | strip_html | number_of_words -%}
     {%- assign mins = words | divided_by: 200 | plus: 1 %}
     <p class="meta"><span>{% include date.html d=page.date %}</span><span><a class="plug" href="{{ '/categories/' | relative_url }}#{{ page.categories[0] | slugify }}">{{ page.categories[0] }}</a></span><span>{{ mins }} min read</span></p>
-    {% include art.html post=page %}
+    {% if page.image.path -%}
+    <img class="cover" src="{{ page.image.path | relative_url }}" width="{{ page.image.width }}" height="{{ page.image.height }}" alt="{{ page.image.alt | escape }}">
+    {%- else %}{% include art.html post=page %}{% endif %}
   </header>
   <div class="body">
 {{ content }}
