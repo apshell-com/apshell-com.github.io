@@ -4,7 +4,7 @@ description: "In May 2027, Windows servers start rejecting clients that don't si
 date: 2026-12-30 09:00:00 -0600
 categories: [Active Directory]
 tags: [active directory, windows, powershell, security]
-art: shield
+art: checkpoint
 image:
   path: /assets/img/ntlm-checkpoint.png
   width: 2400
