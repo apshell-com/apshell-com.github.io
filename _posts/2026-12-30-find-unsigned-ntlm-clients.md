@@ -6,7 +6,7 @@ categories: [Active Directory]
 tags: [active directory, windows, powershell, security]
 art: checkpoint
 image:
-  path: /assets/img/ntlm-checkpoint.png
+  path: /assets/img/ntlm-checkpoint.png?v=2
   width: 2400
   height: 1260
   alt: "NTLM checkpoint opens May 2027. Boxes on a conveyor belt reach a checkpoint: signed ones go into the server, unsigned ones are diverted into a reject bin."
