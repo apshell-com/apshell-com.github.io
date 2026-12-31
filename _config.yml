@@ -25,7 +25,7 @@ defaults:
   - scope: { path: "", type: pages }
     values: { layout: default }
   - scope: { path: "" }
-    values: { image: /assets/img/social.png?v=4 }
+    values: { image: /assets/img/social.png?v=5 }
 
 exclude: [README.md]
 
